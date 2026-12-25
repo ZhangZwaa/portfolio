@@ -8,475 +8,454 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-<style>
-    :root {
-        --ucsf-blue: #005587;
-        --text: #333;
-        --heading: #222;
-        --muted: #666;
-        --line: #e8e8e8;
-        --soft-bg: #fafafa;
-        --panel-border: #e3edf5;
-        --footer-bg: #05203a;
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-
-    html, body {
-        margin: 0;
-        padding: 0;
-    }
-
-    body {
-        font-family: Arial, sans-serif;
-        line-height: 1.7;
-        color: var(--text);
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        background: #fff;
-    }
-
-    a {
-        color: var(--ucsf-blue);
-        text-decoration: none;
-    }
-
-    a:hover {
-        text-decoration: underline;
-    }
-
-    h1, h2, h3, h4, p {
-        margin-top: 0;
-    }
-
-    h1 {
-        color: var(--ucsf-blue);
-        margin-bottom: 8px;
-        font-size: 2.2rem;
-    }
-
-    h2 {
-        border-bottom: 2px solid #eee;
-        padding-bottom: 8px;
-        margin: 38px 0 18px;
-        color: var(--heading);
-    }
-
-    h3 {
-        margin: 22px 0 10px;
-        color: var(--heading);
-    }
-
-    p {
-        margin: 0 0 16px 0;
-    }
-
-    ul {
-        margin: 8px 0 14px;
-        padding-left: 22px;
-    }
-
-    li {
-        margin-bottom: 8px;
-    }
-
-    .main-content {
-        width: min(1100px, 92%);
-        margin: 0 auto;
-        padding: 40px 0 50px;
-        flex: 1;
-    }
-
-    .back-link {
-        display: inline-block;
-        margin-bottom: 22px;
-        font-weight: 600;
-    }
-
-    .hero {
-        background: linear-gradient(135deg, #f7fbff 0%, #eef5fb 100%);
-        border: 1px solid var(--panel-border);
-        border-radius: 16px;
-        padding: 26px 28px;
-        margin-bottom: 26px;
-    }
-
-    .subtitle {
-        font-size: 1.05rem;
-        color: #444;
-        margin-bottom: 14px;
-        width: 100%;
-        /* max-width: 900px; */
-    }
-
-    .badge-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 12px;
-    }
-
-    .badge {
-        display: inline-block;
-        background: #eef5fb;
-        color: var(--ucsf-blue);
-        border: 1px solid #d7e7f5;
-        padding: 7px 12px;
-        border-radius: 999px;
-        font-size: 0.92rem;
-        font-weight: 600;
-    }
-
-    .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        margin-top: 18px;
-    }
-
-    .stat-card {
-        background: white;
-        border: 1px solid #e6e6e6;
-        border-radius: 12px;
-    
-        padding: 12px 16px;
-    
-        text-align: center;
-    
-        box-shadow: 0 1px 6px rgba(0,0,0,0.03);
-    }
-    
-    .stat-number {
-        font-size: 2rem;
-    
-        font-weight: 700;
-    
-        color: #005587;
-    
-        margin-bottom: 0;
-    }
-    
-    .stat-label {
-        font-size: 0.9rem;
-    
-        color: #666;
-    
-        margin-top: 2px;
-    }
-
-    .storyline {
-        display: flex;
-        align-items: stretch;
-        gap: 10px;
-        margin: 22px 0 20px;
-    }
-
-    .story-card {
-        flex: 1;
-        background: white;
-        border: 1px solid #dfe7ef;
-        border-radius: 12px;
-        padding: 14px;
-    }
-
-    .story-card h4 {
-        margin: 0 0 8px 0;
-        color: var(--ucsf-blue);
-        font-size: 15px;
-    }
-
-    .story-card p {
-        margin: 0;
-        font-size: 14px;
-        color: #555;
-        line-height: 1.5;
-    }
-
-    .story-arrow {
-        display: flex;
-        align-items: center;
-        font-size: 24px;
-        color: var(--ucsf-blue);
-        font-weight: bold;
-    }
-
-    .section-card {
-        background: var(--soft-bg);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 22px 22px 18px;
-        margin-top: 18px;
-    }
-
-    .callout {
-        border-left: 4px solid var(--ucsf-blue);
-        background: #f6f9fc;
-        padding: 14px 16px;
-        border-radius: 0 10px 10px 0;
-        margin: 12px 0 16px;
-    }
-
-    .two-col {
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 18px;
-        align-items: start;
-    }
-
-    .grid-2 {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-    }
-
-    .finding-card {
-        background: white;
-        border: 1px solid #e6e6e6;
-        border-radius: 14px;
-        padding: 16px 16px 14px;
-    }
-
-    .finding-title {
-        font-weight: 700;
-        color: var(--ucsf-blue);
-        margin-bottom: 8px;
-    }
-
-    .study-figure {
-        width: 100%;
-        max-width: 1000px;
-        display: block;
-        margin: 18px auto 0;
-        border-radius: 12px;
-        background: white;
-    }
-
-    .figure-caption {
-        font-size: 0.92rem;
-        color: var(--muted);
-        margin-top: 10px;
-        text-align: center;
-    }
-
-    .design-intro {
-        background: linear-gradient(135deg, #f7fbff 0%, #eef5fb 100%);
-        border: 1px solid var(--panel-border);
-        border-radius: 16px;
-        padding: 18px 22px;
-        margin-bottom: 18px;
-    }
-
-    .design-intro p {
-        margin: 0;
-        font-size: 1.02rem;
-        color: #334;
-    }
-
-    .design-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        margin-bottom: 18px;
-    }
-
-    .design-card {
-        background: #fff;
-        border: 1px solid #e8e8e8;
-        border-radius: 16px;
-        padding: 18px 18px 16px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .project-meta {
-
-        color: #666;
-    
-        font-size: 0.95rem;
-    
-        margin-bottom: 6px;
-    }
-    
-    .project-advisors {
-    
-        color: #777;
-    
-        font-size: 0.9rem;
-    
-        margin-bottom: 16px;
-    }
-    
-    .separator {
-    
-        margin: 0 8px;
-    }
-    .design-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-    }
-
-    .design-icon {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        background: var(--ucsf-blue);
-        color: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        margin-bottom: 12px;
-    }
-
-    .design-card h3 {
-        margin: 0 0 8px 0;
-        font-size: 1.08rem;
-        color: var(--heading);
-    }
-
-    .design-card p {
-        margin: 0;
-        color: #555;
-        font-size: 0.98rem;
-    }
-
-    .workflow-block {
-        background: #fafafa;
-        border: 1px solid #e8e8e8;
-        border-radius: 16px;
-        padding: 18px;
-    }
-
-    .workflow-image {
-        width: 100%;
-        display: block;
-        border-radius: 12px;
-        background: white;
-    }
-
-    .section-note {
-        margin-top: 8px;
-        color: var(--muted);
-        font-size: 0.95rem;
-    }
-
-    .repo-container {
-        margin-top: 30px;
-        display: flex;
-        justify-content: flex-start;
-    }
-
-    .repo-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: #05203a;
-        color: white !important;
-        padding: 14px 22px;
-        border-radius: 10px;
-        font-weight: 600;
-        transition: all 0.2s ease;
-    }
-
-    .repo-button:hover {
-        background: #0b3b67;
-        text-decoration: none;
-        transform: translateY(-2px);
-    }
-
-    .footer {
-        background-color: var(--footer-bg);
-        color: white;
-        padding: 36px 20px;
-        text-align: center;
-        margin-top: auto;
-    }
-
-    .footer-content {
-        width: min(1100px, 92%);
-        margin: 0 auto;
-    }
-
-    .footer a {
-        color: white;
-    }
-
-    .footer a:hover {
-        color: #d0d8e0;
-    }
-
-    .mini-links {
-        display: flex;
-        justify-content: center;
-        gap: 16px;
-        flex-wrap: wrap;
-        margin-top: 10px;
-    }
-
-    .mini-links a {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-    }
-    .domain-grid {
-
-        display: grid;
-    
-        grid-template-columns: repeat(5, 1fr);
-    
-        gap: 12px;
-    
-        margin-top: 15px;
-    }
-    
-    .domain-card {
-        background: #f8fbff;
-    
-        border: 1px solid #e3edf5;
-        border-radius: 12px;
-    
-        min-height: 70px;
-    
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    
-        text-align: center;
-    
-        font-weight: 600;
-        color: #005587;
-    
-        padding: 10px;
-    }
-    @media (max-width: 900px) {
-        .stats-grid,
-        .two-col,
-        .grid-2,
-        .design-grid {
-            grid-template-columns: 1fr;
+    <style>
+        :root {
+            --ucsf-blue: #005587;
+            --text: #333;
+            --heading: #222;
+            --muted: #666;
+            --line: #e8e8e8;
+            --soft-bg: #fafafa;
+            --panel-border: #e3edf5;
+            --footer-bg: #05203a;
         }
 
-        .storyline {
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
             flex-direction: column;
+            background: #fff;
         }
 
-        .story-arrow {
-            justify-content: center;
-            transform: rotate(90deg);
+        a {
+            color: var(--ucsf-blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2, h3, h4, p {
+            margin-top: 0;
+        }
+
+        h1 {
+            color: var(--ucsf-blue);
+            margin-bottom: 8px;
+            font-size: 2.2rem;
+        }
+
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+            margin: 38px 0 18px;
+            color: var(--heading);
+        }
+
+        h3 {
+            margin: 22px 0 10px;
+            color: var(--heading);
+        }
+
+        p {
+            margin: 0 0 16px 0;
+        }
+
+        ul {
+            margin: 8px 0 14px;
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
         }
 
         .main-content {
             width: min(1100px, 92%);
-            padding: 32px 0 40px;
+            margin: 0 auto;
+            padding: 40px 0 50px;
+            flex: 1;
         }
 
-        h1 {
-            font-size: 1.9rem;
+        .back-link {
+            display: inline-block;
+            margin-bottom: 22px;
+            font-weight: 600;
         }
-    }
-</style>
+
+        .hero {
+            background: linear-gradient(135deg, #f7fbff 0%, #eef5fb 100%);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 26px 28px;
+            margin-bottom: 26px;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: #444;
+            margin-bottom: 14px;
+            width: 100%;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eef5fb;
+            color: var(--ucsf-blue);
+            border: 1px solid #d7e7f5;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            padding: 12px 16px;
+            text-align: center;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.03);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #005587;
+            margin-bottom: 0;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .storyline {
+            display: flex;
+            align-items: stretch;
+            gap: 10px;
+            margin: 22px 0 20px;
+        }
+
+        .story-card {
+            flex: 1;
+            background: white;
+            border: 1px solid #dfe7ef;
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .story-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--ucsf-blue);
+            font-size: 15px;
+        }
+
+        .story-card p {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .story-arrow {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            color: var(--ucsf-blue);
+            font-weight: bold;
+        }
+
+        .section-card {
+            background: var(--soft-bg);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 22px 22px 18px;
+            margin-top: 18px;
+        }
+
+        .callout {
+            border-left: 4px solid var(--ucsf-blue);
+            background: #f6f9fc;
+            padding: 14px 16px;
+            border-radius: 0 10px 10px 0;
+            margin: 12px 0 16px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .finding-card {
+            background: white;
+            border: 1px solid #e6e6e6;
+            border-radius: 14px;
+            padding: 16px 16px 14px;
+        }
+
+        .finding-title {
+            font-weight: 700;
+            color: var(--ucsf-blue);
+            margin-bottom: 8px;
+        }
+
+        .study-figure {
+            width: 100%;
+            max-width: 1000px;
+            display: block;
+            margin: 18px auto 0;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .figure-caption {
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .design-intro {
+            background: linear-gradient(135deg, #f7fbff 0%, #eef5fb 100%);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 18px;
+        }
+
+        .design-intro p {
+            margin: 0;
+            font-size: 1.02rem;
+            color: #334;
+        }
+
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .design-card {
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 16px;
+            padding: 18px 18px 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .project-meta {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .project-advisors {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .separator {
+            margin: 0 8px;
+        }
+
+        .design-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .design-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--ucsf-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .design-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.08rem;
+            color: var(--heading);
+        }
+
+        .design-card p {
+            margin: 0;
+            color: #555;
+            font-size: 0.98rem;
+        }
+
+        .workflow-block {
+            background: #fafafa;
+            border: 1px solid #e8e8e8;
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .workflow-image {
+            width: 100%;
+            display: block;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .section-note {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .repo-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .repo-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #05203a;
+            color: white !important;
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .repo-button:hover {
+            background: #0b3b67;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background-color: var(--footer-bg);
+            color: white;
+            padding: 36px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+        }
+
+        .footer a {
+            color: white;
+        }
+
+        .footer a:hover {
+            color: #d0d8e0;
+        }
+
+        .mini-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .mini-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .domain-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .domain-card {
+            background: #f8fbff;
+            border: 1px solid #e3edf5;
+            border-radius: 12px;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 600;
+            color: #005587;
+            padding: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid,
+            .two-col,
+            .grid-2,
+            .design-grid,
+            .domain-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .storyline {
+                flex-direction: column;
+            }
+
+            .story-arrow {
+                justify-content: center;
+                transform: rotate(90deg);
+            }
+
+            .main-content {
+                width: min(1100px, 92%);
+                padding: 32px 0 40px;
+            }
+
+            h1 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -486,34 +465,53 @@
         <div class="hero">
             <h1>eGene Study</h1>
             <div class="project-meta">
-            
                 <span>UCSF Health Data Science Capstone</span>
-            
-                <span>•</span>
-            
-                <span>Jun 2025 – Present</span>
-            
+                <span class="separator">•</span>
+                <span>Role: Research Assistant / Lead Analyst</span>
+                <span class="separator">•</span>
+                <span>Jun 2025 – Jun 2026</span>
             </div>
-            
+
             <div class="project-advisors">
-            
                 Advisor: Li Zhang, PhD
-            
                 <span class="separator">|</span>
-            
                 Project PI: Pamela Munster, MD
-            
+                <span class="separator">|</span>
+                AACR Annual Meeting 2026 Poster Presentation
             </div>
+
             <div class="subtitle">
                 A population-based epidemiologic study investigating how behavioral, environmental, and clinical factors relate to cancer risk among individuals with and without pathogenic variants, and how these associations vary across different genetic backgrounds.
             </div>
-            <div class="storyline"> <div class="story-card"> <h4>What We Know</h4> <p> Behavioral, environmental, and clinical factors contribute substantially to cancer risk. </p> </div> <div class="story-arrow">→</div> <div class="story-card"> <h4>Knowledge Gap</h4> <p> Limited evidence exists on modifiable risk factors among pathogenic variant carriers. </p> </div> <div class="story-arrow">→</div> <div class="story-card"> <h4>Why It Matters</h4> <p> Understanding these associations may support targeted prevention strategies. </p> </div> <div class="story-arrow">→</div> <div class="story-card"> <h4>Objective</h4> <p> Evaluate cancer risk factors across individuals with and without pathogenic variants. </p> </div> </div>
+
+            <div class="storyline">
+                <div class="story-card">
+                    <h4>What We Know</h4>
+                    <p>Behavioral, environmental, and clinical factors contribute substantially to cancer risk.</p>
+                </div>
+                <div class="story-arrow">→</div>
+                <div class="story-card">
+                    <h4>Knowledge Gap</h4>
+                    <p>Limited evidence exists on modifiable risk factors among pathogenic variant carriers.</p>
+                </div>
+                <div class="story-arrow">→</div>
+                <div class="story-card">
+                    <h4>Why It Matters</h4>
+                    <p>Understanding these associations may support targeted prevention strategies.</p>
+                </div>
+                <div class="story-arrow">→</div>
+                <div class="story-card">
+                    <h4>Objective</h4>
+                    <p>Evaluate cancer risk factors across individuals with and without pathogenic variants.</p>
+                </div>
+            </div>
+
             <div class="badge-row">
                 <span class="badge">Hereditary Cancer</span>
                 <span class="badge">Cancer Risk Modeling</span>
                 <span class="badge">Pathogenic Variants</span>
-                <!-- <span class="badge">Gene–Environment Interaction</span> -->
                 <span class="badge">Cancer Epidemiology</span>
+                <span class="badge">Statistical Modeling</span>
                 <span class="badge">Precision Prevention</span>
             </div>
 
@@ -528,7 +526,7 @@
                 </div>
                 <div class="stat-card">
                     <div class="stat-number">300+</div>
-                    <div class="stat-label">Variables Evaluated</div>
+                    <div class="stat-label">Derived Analytic Variables</div>
                 </div>
             </div>
         </div>
@@ -542,57 +540,50 @@
                 individuals already at elevated hereditary risk.
             </p>
             <p>
-                In the main analysis, the study evaluated demographic, reproductive, medication, lifestyle, medical
-                history, and environmental variables, then tested their association with overall cancer risk and
-                selected cancer subgroups.
+                In the main analysis, the 216-item questionnaire was harmonized across survey versions through coding
+                reconciliation and quality control, yielding 300+ derived analytic variables spanning demographic,
+                reproductive, medication, lifestyle, medical history, and environmental domains to test associations
+                with overall cancer history and selected cancer subgroups.
             </p>
         </div>
-        <h2>Study Population</h2>
 
+        <h2>Study Population</h2>
         <div class="section-card">
-        
             <p>
                 Participants were recruited across the United States through the Eureka digital research platform between 2020 and 2025.
             </p>
-        
             <img src="Supplementary Figure 1.png"
-                 alt="Participant Distribution"
+                 alt="Geographic distribution of eGene Study participants across the United States"
                  class="study-figure">
-        
             <p class="figure-caption">
                 Geographic distribution of eGene Study participants across the United States.
             </p>
-        
         </div>
-        <h2>Cohort Composition</h2>
 
+        <h2>Cohort Composition</h2>
         <div class="section-card">
-        
             <p>
                 The study included 1,603 participants. Cancer cases were categorized
                 by cancer type, and participants with available genetic testing results
                 were further stratified according to pathogenic variant status.
             </p>
-        
             <img src="Picture1.png"
+                 alt="Distribution of cancer types and pathogenic variant status in the eGene Study cohort"
                  class="study-figure">
-        
             <p class="figure-caption">
-                Distribution of cancer types and pathogenic variant status within the
-                eGene Study cohort.
+                Distribution of cancer types and pathogenic variant status within the eGene Study cohort.
             </p>
-        
         </div>
-       <h2>Study Design</h2>
 
+        <h2>Study Design</h2>
         <div class="design-intro">
             <p>
-                This study used a cross-sectional survey design to examine how behavioral,
-                environmental, medication, and medical history factors are associated with
-                cancer risk in a hereditary-cancer-enriched cohort.
+                This study used a cross-sectional survey design grounded in statistical epidemiology and reproducible
+                data harmonization to examine how behavioral, environmental, reproductive, medication, and medical
+                history factors are associated with cancer risk in a hereditary-cancer-enriched cohort.
             </p>
         </div>
-        
+
         <div class="design-grid">
             <div class="design-card">
                 <div class="design-icon">1</div>
@@ -603,102 +594,79 @@
                     and clinic-based recruitment.
                 </p>
             </div>
-        
+
             <div class="design-card">
                 <div class="design-icon">2</div>
-                <h3>Questionnaire</h3>
+                <h3>Questionnaire &amp; Harmonization</h3>
                 <p>
                     Participants completed a structured 216-item survey covering demographics,
                     reproductive factors, medication use, lifestyle, medical history, and
-                    environmental exposures.
+                    environmental exposures, harmonized across survey versions into 300+ analytic variables.
                 </p>
             </div>
-        
+
             <div class="design-card">
                 <div class="design-icon">3</div>
-                <h3>Analysis</h3>
+                <h3>Statistical Modeling</h3>
                 <p>
-                    Survey versions were harmonized, free-text responses were categorized,
-                    and logistic regression with LASSO-based feature selection was used for
-                    overall and subgroup analyses.
+                    Free-text responses were classified into structured variables using a pretrained LLM
+                    workflow in Python, followed by repeated LASSO-penalized variable selection and logistic
+                    regression in R for cohort-wide and stratified subgroup analyses.
                 </p>
             </div>
         </div>
 
-    <h3>Exposure Domains</h3>
+        <h3>Exposure Domains</h3>
         <div class="domain-grid">
-        
-            <div class="domain-card">
-                Demographics
-            </div>
-        
-            <div class="domain-card">
-                Lifestyle
-            </div>
-        
-            <div class="domain-card">
-                Environmental Exposures
-            </div>
-        
-            <div class="domain-card">
-                Medical History
-            </div>
-        
-            <div class="domain-card">
-                Medication
-            </div>
-        
+            <div class="domain-card">Demographics</div>
+            <div class="domain-card">Reproductive Factors</div>
+            <div class="domain-card">Lifestyle</div>
+            <div class="domain-card">Environmental Exposures</div>
+            <div class="domain-card">Medical History</div>
+            <div class="domain-card">Medication</div>
         </div>
-    
+
         <p class="section-note">
             Data were collected through a structured participant-reported questionnaire.
         </p>
 
         <div class="workflow-block">
-            <img src="Flowchart.png" alt="Study workflow" class="workflow-image">
+            <img src="Flowchart.png" alt="Study workflow and analytical strategy for the eGene Study" class="workflow-image">
             <p class="figure-caption">
                 Study workflow and analytical strategy for the eGene Study.
             </p>
         </div>
 
-        <!-- <h2>Methods</h2>
+        <h2>Methods</h2>
         <div class="section-card">
             <ul>
-                <li>Descriptive statistics for participant characteristics.</li>
-                <li>Univariate logistic regression to screen exposures by PV status.</li>
-                <li>LASSO for feature selection and collinearity reduction.</li>
-                <li>Stability-based selection repeated multiple times.</li>
-                <li>Multivariable logistic regression with subgroup analyses.</li>
-                <li>Breast cancer and prostate cancer subgroup models.</li>
+                <li><strong>Data Harmonization &amp; Free-Text Classification (Python):</strong> Cleaned and reconciled multi-version 216-item survey data across 1,603 participants with quality-control checks, and built a Python workflow using a pretrained large language model to classify free-text responses into structured variables.</li>
+                <li><strong>Descriptive &amp; Univariate Screening (R):</strong> Characterized uneven sex and cancer distributions across the cohort and applied univariate logistic regression to screen exposures stratified by pathogenic variant (PV) status.</li>
+                <li><strong>Repeated LASSO Variable Selection (R):</strong> Applied stability-based LASSO-penalized variable selection (50 repeated runs) to address collinearity and retain robust predictors.</li>
+                <li><strong>Multivariable &amp; Subgroup Modeling (R):</strong> Fitted multivariable logistic regression models across cohort-wide, PV-stratified, and sex-specific (breast cancer and prostate cancer) subgroup analyses.</li>
             </ul>
 
             <div class="callout">
-                R was used for the statistical modeling, while Python was used for preprocessing and free-text
-                classification.
+                <strong>Analytical Pipeline:</strong> Built as a reproducible statistical epidemiology workflow (non-deep-learning),
+                using <strong>Python</strong> for data harmonization and LLM-assisted free-text classification, and
+                <strong>R</strong> (<code>tidyverse</code>, <code>gtsummary</code>, <code>glmnet</code>, <code>forestplot</code>)
+                for statistical modeling and visualization.
             </div>
-        </div> -->
+        </div>
 
-       <h2>Research Insights</h2>
-
+        <h2>Research Insights</h2>
         <div class="grid-2">
-        
             <div class="finding-card">
-                <div class="finding-title">
-                    Cancer Risk Heterogeneity
-                </div>
-        
+                <div class="finding-title">Cancer Risk Heterogeneity</div>
                 <p>
                     Cancer risk was associated with a diverse set of behavioral,
                     environmental, and clinical factors, highlighting the multifactorial
                     nature of cancer susceptibility.
                 </p>
             </div>
-        
+
             <div class="finding-card">
-                <div class="finding-title">
-                    Genetic Context Matters
-                </div>
-        
+                <div class="finding-title">Genetic Context Matters</div>
                 <p>
                     Associations between exposures and cancer risk varied across
                     different genetic backgrounds, suggesting that inherited
@@ -706,115 +674,66 @@
                     development.
                 </p>
             </div>
-        
+
             <div class="finding-card">
-                <div class="finding-title">
-                    Disease-Specific Patterns
-                </div>
-        
+                <div class="finding-title">Disease-Specific Patterns</div>
                 <p>
                     Distinct association patterns emerged across breast and prostate
                     cancer analyses, indicating that risk profiles may differ between
                     cancer types.
                 </p>
             </div>
-        
+
             <div class="finding-card">
-                <div class="finding-title">
-                    Toward Precision Prevention
-                </div>
-        
+                <div class="finding-title">Toward Precision Prevention</div>
                 <p>
                     The study supports integrating genetic information with modifiable
                     exposures to improve future cancer risk stratification and
                     personalized prevention strategies.
                 </p>
             </div>
-        
-        </div>
-        <div class="repo-container">
-        
-            <a href="https://github.com/ZhangZwaa"
-               target="_blank"
-               class="repo-button">
-        
-                <i class="fab fa-github"></i>
-                View Project Repository
-        
-            </a>
-        
-        </div>
-        <!-- <h2>Results Visuals</h2>
-        <div class="grid-2">
-            <div>
-                <div class="figure-placeholder small">
-                    <i class="fas fa-chart-simple"></i>
-                    <strong>Figure 2 placeholder</strong>
-                    <div class="figure-caption">
-                        Insert the cancer type distribution by PV status here.
-                    </div>
-                </div>
-            </div>
-            <div>
-                <div class="figure-placeholder small">
-                    <i class="fas fa-chart-line"></i>
-                    <strong>Figure 3 placeholder</strong>
-                    <div class="figure-caption">
-                        Insert the forest plot of univariate associations here.
-                    </div>
-                </div>
-            </div>
         </div>
 
-        <div class="section-card" style="margin-top: 18px;">
-            <h3>Optional table slots</h3>
-            <div class="two-col">
-                <div class="figure-placeholder small">
-                    <i class="fas fa-table"></i>
-                    <strong>Table 1 placeholder</strong>
-                    <div class="figure-caption">
-                        Participant characteristics table.
-                    </div>
-                </div>
-                <div class="figure-placeholder small">
-                    <i class="fas fa-table-list"></i>
-                    <strong>Table 2 placeholder</strong>
-                    <div class="figure-caption">
-                        Multivariable logistic regression table.
-                    </div>
-                </div>
-            </div>
-        </div> -->
+        <!-- Project repository link hidden while repository is being organized
+        <div class="repo-container">
+            <a href="https://github.com/ZhangZwaa/YOUR_EGENE_REPO"
+               target="_blank"
+               class="repo-button">
+                <i class="fab fa-github"></i>
+                View Project Repository
+            </a>
+        </div>
+        -->
 
         <h2>My Contribution</h2>
         <div class="section-card">
             <p>
-                My contributions included study methodology, data preprocessing and harmonization, statistical modeling, visualization, and manuscript development. I conducted the primary analyses and helped translate findings into interpretable results and scientific communications.
+                Led data analysis for the eGene Study—spanning multi-version survey harmonization and quality control,
+                Python LLM-assisted free-text classification, reproducible R statistical modeling (logistic regression
+                and LASSO-penalized variable selection across cohort-wide, PV-stratified, and sex-specific analyses),
+                data visualization, and collaboration with biostatisticians and clinicians to prepare the AACR 2026
+                poster presentation and manuscripts.
             </p>
         </div>
 
-        <!-- <h2>Limitations</h2>
+        <h2>Limitations</h2>
         <div class="section-card">
             <ul>
                 <li>Self-reported exposures and outcomes may introduce recall bias.</li>
-                <li>Non-random participation may limit generalizability.</li>
-                <li>Missing genetic testing results reduce coverage of PV status.</li>
-                <li>Some subgroup estimates are imprecise because of small sample sizes.</li>
+                <li>Non-random digital recruitment may limit generalizability to broader populations.</li>
+                <li>Missing genetic testing results reduce complete coverage of pathogenic variant (PV) status.</li>
+                <li>Certain stratified subgroup estimates remain imprecise due to modest subgroup sample sizes.</li>
             </ul>
-            <p class="section-note">
-                These points align with the limitations discussed in the manuscript.
-            </p>
-        </div> -->
+        </div>
 
         <h2>Next Steps</h2>
         <div class="section-card">
-<p>
-Future work will focus on expanding the study population and improving representation across different demographic and genetic subgroups.
-</p>
-
-<p>
-Additional analyses will examine gene-specific risk patterns and further evaluate how behavioral, environmental, and clinical factors interact with inherited cancer susceptibility.
-</p>
+            <p>
+                Future work will focus on expanding the study population and improving representation across different demographic and genetic subgroups.
+            </p>
+            <p>
+                Additional analyses will examine gene-specific risk patterns and further evaluate how behavioral, environmental, and clinical factors interact with inherited cancer susceptibility.
+            </p>
         </div>
     </div>
 
@@ -822,13 +741,12 @@ Additional analyses will examine gene-specific risk patterns and further evaluat
         <div class="footer-content">
             <h3>Zhengwei Zhang</h3>
             <p>Health Data Scientist | Biomedical AI Researcher</p>
-            <p><a href="mailto:zhengwei.zhang@ucsf.edu">zhengwei.zhang@ucsf.edu</a></p>
+            <p><a href="mailto:zhangzw66688@gmail.com">zhangzw66688@gmail.com</a></p>
             <div class="mini-links">
                 <a href="https://github.com/ZhangZwaa" target="_blank">GitHub</a>
                 <a href="https://www.linkedin.com/in/zhengwei-zhang-8b51b8331/" target="_blank">LinkedIn</a>
                 <a href="index.html">Home</a>
             </div>
-            <!-- <p style="margin-top: 18px; font-size: 13px; opacity: 0.8;">© 2025 Zhengwei Zhang</p> -->
         </div>
     </footer>
 </body>
