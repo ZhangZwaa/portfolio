@@ -401,7 +401,7 @@
             </p>
         </div>
 
-        <h2>Framework Overview</h2>
+        <!-- <h2>Framework Overview</h2>
         <div class="workflow-block">
             <img src="CGM Flowchart.png"
                  alt="Overview of the CGM modeling workflow"
@@ -414,7 +414,7 @@
                     were evaluated as separate components without cross-stage data leakage.
                 </em>
             </div>
-        </div>
+        </div> -->
 
         <h2>1. Online Prediction Module (BiLSTM)</h2>
         <div class="two-col">
@@ -472,17 +472,28 @@
                     complexity from <strong>O(N²)</strong> to <strong>O(N)</strong>. This substantially accelerates
                     offline retrospective alignment across long multi-day sequences with minimal accuracy tradeoff.
                 </p>
+            </div>
 
-                <div class="dtw-comparison-wrap">
-                    <img src="dtwN.png"
-                         alt="Computational complexity comparison of standard DTW and Fast-DTW"
-                         class="dtw-comparison">
+            <div class="workflow-block">
+                <img src="dtw_alignment.png"
+                     alt="Conceptual illustration of Dynamic Time Warping alignment between two time series"
+                     class="study-figure">
 
-                    <div class="figure-caption">
-                        <em>Computational complexity comparison of standard DTW and Fast-DTW.</em>
-                    </div>
+                <div class="figure-caption">
+                    <em>Conceptual illustration of Dynamic Time Warping (DTW) alignment between two time-shifted sequences.</em>
+                </div>
+
+                <hr style="margin: 20px 0; border: none; border-top: 1px solid #e8e8e8;">
+
+                <img src="fastdtw.png"
+                     alt="Fast-DTW multi-resolution alignment process"
+                     class="study-figure">
+
+                <div class="figure-caption">
+                    <em>Fast-DTW multi-resolution alignment process used for offline retrospective sequence alignment.</em>
                 </div>
             </div>
+        </div>
 
             <div class="workflow-block">
                 <img src="fastdtw.png"
@@ -514,7 +525,7 @@
                 </p>
             </div>
 
-            <div class="workflow-block">
+            <!-- <div class="workflow-block">
                 <img src="Abnormal Detection Flowchart.png"
                      alt="Exploratory anomaly detection pipeline"
                      class="study-figure">
@@ -523,7 +534,7 @@
                     <em>Exploratory anomaly detection workflow evaluated across multi-period CGM validation sequences.</em>
                 </div>
             </div>
-        </div>
+        </div> -->
 
         <h2>Results</h2>
         <p class="results-subtitle">
