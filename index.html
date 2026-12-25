@@ -39,9 +39,109 @@
             text-decoration: underline;
         }
 
+        .main-content {
+            width: min(1100px, 90%);
+            margin: 0 auto;
+            padding: 40px 0;
+            flex: 1;
+        }
+
         .header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 36px;
+            background: linear-gradient(135deg, #f7fbff 0%, #eef5fb 100%);
+            border: 1px solid #e3edf5;
+            border-radius: 16px;
+            padding: 34px 24px 30px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px 0;
+            font-size: 2.3rem;
+        }
+
+        .header-subtitle {
+            margin: 0 0 12px 0;
+            font-size: 1.05rem;
+            color: #444;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            font-size: 0.94rem;
+            color: #555;
+            margin-bottom: 22px;
+        }
+
+        .header-meta i {
+            color: #005587;
+            margin-right: 5px;
+        }
+
+        .copy-email-btn {
+            background: transparent;
+            border: none;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font: inherit;
+            color: #005587;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.2s ease;
+        }
+
+        .copy-email-btn:hover {
+            background: rgba(0, 85, 135, 0.08);
+        }
+
+        .copy-hint {
+            font-size: 0.8rem;
+            color: #2f855a;
+            font-weight: 600;
+            margin-left: 2px;
+        }
+
+        .action-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.93rem;
+            font-weight: 600;
+            background: #fff;
+            color: #005587;
+            border: 1px solid #d7e7f5;
+            text-decoration: none !important;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background: #eef5fb;
+            transform: translateY(-2px);
+        }
+
+        .action-btn.primary {
+            background: #005587;
+            color: #fff;
+            border-color: #005587;
+        }
+
+        .action-btn.primary:hover {
+            background: #00436b;
         }
 
         details {
@@ -67,31 +167,6 @@
 
         details a {
             font-weight: bold;
-        }
-
-        .social-icons {
-            text-align: center;
-            margin-top: 15px;
-        }
-
-        .main-content {
-            width: min(1100px, 90%);
-            margin: 0 auto;
-            padding: 40px 0;
-            flex: 1;
-        }
-
-        .social-icons a {
-            color: #666;
-            font-size: 28px;
-            margin: 0 12px;
-            transition: 0.3s;
-            text-decoration: none !important;
-            border-bottom: none !important;
-        }
-
-        .social-icons a:hover {
-            color: #222;
         }
 
         .interest-grid {
@@ -260,6 +335,10 @@
         }
 
         @media (max-width: 560px) {
+            .header h1 {
+                font-size: 1.9rem;
+            }
+
             .interest-grid {
                 grid-template-columns: 1fr;
             }
@@ -273,39 +352,33 @@
 
     <div class="header">
         <h1>Zhengwei Zhang</h1>
-        <p>Health Data Scientist | Biomedical AI Researcher</p>
+        <p class="header-subtitle">Health Data Scientist | Biomedical AI Researcher</p>
 
-        <div class="social-icons">
-            <a href="mailto:zhangzw66688@gmail.com"
-               target="_blank"
-               title="Email">
+        <div class="header-meta">
+            <span><i class="fas fa-location-dot"></i>San Francisco, CA</span>
+            <button type="button" class="copy-email-btn" onclick="copyEmail()" title="Click to copy email">
                 <i class="fas fa-envelope"></i>
-            </a>
+                <span>zhangzw66688@gmail.com</span>
+                <i class="far fa-copy" style="font-size: 0.82rem; opacity: 0.7;"></i>
+                <span id="copyHint" class="copy-hint"></span>
+            </button>
+        </div>
 
-            <a href="https://github.com/ZhangZwaa"
-               target="_blank"
-               title="GitHub">
-                <i class="fab fa-github"></i>
+        <div class="action-links">
+            <a href="cv.pdf" target="_blank" class="action-btn primary">
+                <i class="fas fa-file-lines"></i> CV (PDF)
             </a>
-
-            <a href="https://www.linkedin.com/in/zhengwei-zhang-8b51b8331/"
-               target="_blank"
-               title="LinkedIn">
-                <i class="fab fa-linkedin"></i>
+            <a href="https://github.com/ZhangZwaa" target="_blank" class="action-btn">
+                <i class="fab fa-github"></i> GitHub
             </a>
-
-            <a href="cv.pdf"
-               target="_blank"
-               title="Curriculum Vitae">
-                <i class="fas fa-file-lines"></i>
+            <a href="https://www.linkedin.com/in/zhengwei-zhang-8b51b8331/" target="_blank" class="action-btn">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="mailto:zhangzw66688@gmail.com" class="action-btn">
+                <i class="fas fa-paper-plane"></i> Email
             </a>
         </div>
     </div>
-
-    <p>San Francisco, CA</p>
-    <p>
-        <a href="mailto:zhangzw66688@gmail.com">zhangzw66688@gmail.com</a>
-    </p>
 
     <h2>About Me</h2>
     <p>
@@ -476,6 +549,34 @@
         </p>
     </div>
 </footer>
+
+<script>
+    function copyEmail() {
+        const email = "zhangzw66688@gmail.com";
+        const hint = document.getElementById("copyHint");
+
+        function showCopied() {
+            hint.textContent = "Copied!";
+            setTimeout(function () {
+                hint.textContent = "";
+            }, 1800);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(showCopied);
+        } else {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = email;
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showCopied();
+        }
+    }
+</script>
 
 </body>
 </html>
