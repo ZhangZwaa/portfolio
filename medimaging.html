@@ -209,6 +209,11 @@
             margin: 0 auto;
         }
 
+        .footer h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
         .footer a {
             color: white;
         }
@@ -367,15 +372,16 @@
             </div>
             <div class="subtitle">
                 A deep learning segmentation method for cardiovascular calcified plaques based on dynamic
-                multi-scale fusion (DAM) and spatial attention (PAM), designed to improve contour fitting and
-                delineation of small, irregularly distributed plaques in CTA images while keeping memory overhead manageable.
+                adaptive multi-scale fusion (DAM) and position attention (PAM), designed to improve contour
+                fitting and delineation of small, irregularly distributed plaques in CTA images while keeping
+                memory overhead manageable.
             </div>
 
             <div class="badge-row">
                 <span class="badge">CTA</span>
                 <span class="badge">Calcified Plaque Segmentation</span>
-                <span class="badge">Spatial Attention (PAM)</span>
-                <span class="badge">Dynamic Multi-Scale Fusion (DAM)</span>
+                <span class="badge">Position Attention (PAM)</span>
+                <span class="badge">Dynamic Multi-Scale (DAM)</span>
                 <span class="badge">PyTorch</span>
                 <span class="badge">Medical Image Analysis</span>
             </div>
@@ -408,7 +414,7 @@
                 Because calcified plaques are often small, unevenly distributed, and irregular in shape, general
                 segmentation models can struggle with under-segmentation, over-segmentation, or high GPU memory
                 overhead. This project addresses automatic plaque segmentation in cardiovascular CTA images by
-                combining spatial attention and dynamic multi-scale feature fusion.
+                combining position attention and dynamic multi-scale feature fusion.
             </p>
         </div>
 
@@ -456,7 +462,7 @@
             </div>
         </div>
 
-<h2>Method</h2>
+        <h2>Method</h2>
         <div class="two-col">
             <div class="workflow-block">
                 <div class="figure-container">
@@ -517,7 +523,8 @@
             </div>
         </div>
 
-<div class="grid-2">
+        <h2>Results</h2>
+        <div class="grid-2">
             <div class="info-card">
                 <div class="info-title">Segmentation Quality</div>
                 <ul style="margin-bottom: 0;">
@@ -536,7 +543,43 @@
                 </ul>
             </div>
         </div>
-        
+
+        <div class="results-layout">
+            <div class="workflow-block">
+                <img src="compare.png"
+                     alt="Segmentation Comparison"
+                     class="study-figure">
+
+                <div class="figure-caption">
+                    <em>
+                        Qualitative comparison of calcified plaque segmentation results across baseline networks and MDNet.
+                    </em>
+                </div>
+            </div>
+
+            <div class="results-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">0.84</div>
+                    <div class="metric-label">Dice Score (0.8396, ResNet50)</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-value">0.76</div>
+                    <div class="metric-label">mIoU (0.7597, ResNet50)</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-value">6,501 MB</div>
+                    <div class="metric-label">GPU Memory (-113 MB vs. DANet)</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-value">+0.0325</div>
+                    <div class="metric-label">Dice Gain vs. DANet (ResNet50)</div>
+                </div>
+            </div>
+        </div>
+
         <h2>My Contribution</h2>
         <div class="section-card">
             <p>
