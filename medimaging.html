@@ -524,62 +524,105 @@
         </div>
 
         <h2>Results</h2>
-        <div class="grid-2">
-            <div class="info-card">
-                <div class="info-title">Segmentation Quality</div>
-                <ul style="margin-bottom: 0;">
-                    <li><strong>Higher accuracy:</strong> Beats DANet by +0.0325 Dice and +0.0381 mIoU on ResNet50 (0.8465 Dice on ResNet101).</li>
-                    <li><strong>Ablation validated:</strong> Combining PAM + DAM outperforms every single-module variant.</li>
-                    <li><strong>Cleaner contours:</strong> Reduces under-segmentation on small, irregular plaques vs. CNN and Transformer baselines.</li>
-                </ul>
+
+        <style>
+            .results-subtitle {
+                font-size: 0.92rem;
+                color: var(--muted);
+                margin: -8px 0 14px;
+            }
+
+            .kpi-grid {
+                display: grid;
+                grid-template-columns: repeat(6, 1fr);
+                gap: 12px;
+                margin-bottom: 18px;
+            }
+
+            .kpi-card {
+                background: #fff;
+                border: 1px solid #e6e6e6;
+                border-radius: 12px;
+                padding: 16px 10px;
+                text-align: center;
+                box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
+            }
+
+            .kpi-value {
+                font-size: 1.45rem;
+                font-weight: 700;
+                color: var(--ucsf-blue);
+                line-height: 1.25;
+                white-space: nowrap;
+            }
+
+            .kpi-label {
+                font-size: 0.85rem;
+                color: #666;
+                margin-top: 4px;
+            }
+
+            @media (max-width: 900px) {
+                .kpi-grid {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+            }
+
+            @media (max-width: 520px) {
+                .kpi-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+        </style>
+
+        <p class="results-subtitle">
+            Quantitative evaluation on ResNet50 backbone; relative changes compared against DANet baseline.
+        </p>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-value">0.8396</div>
+                <div class="kpi-label">Dice Score</div>
             </div>
 
-            <div class="info-card">
-                <div class="info-title">Efficiency &amp; Memory</div>
-                <ul style="margin-bottom: 0;">
-                    <li><strong>Lower GPU memory:</strong> Saves 113 MB vs. DANet on ResNet50 (6,501 vs. 6,614 MB) and 340 MB on ResNet101.</li>
-                    <li><strong>Modest speed tradeoff:</strong> Inference takes 69.2 ms vs. 63.5 ms (ResNet50) due to the parallel DCM branches.</li>
-                    <li><strong>Practical balance:</strong> Improves boundary fitting without increasing training memory overhead.</li>
-                </ul>
+            <div class="kpi-card">
+                <div class="kpi-value">0.7597</div>
+                <div class="kpi-label">mIoU</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-value">+4.0%</div>
+                <div class="kpi-label">Dice Gain</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-value">+5.3%</div>
+                <div class="kpi-label">mIoU Gain</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-value">-113 MB</div>
+                <div class="kpi-label">GPU Memory</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-value">+5.77 ms</div>
+                <div class="kpi-label">Inference Time</div>
             </div>
         </div>
 
-        <div class="results-layout">
-            <div class="workflow-block">
-                <img src="compare.png"
-                     alt="Segmentation Comparison"
-                     class="study-figure">
+        <div class="workflow-block">
+            <img src="compare.png"
+                 alt="Segmentation Comparison"
+                 class="study-figure">
 
-                <div class="figure-caption">
-                    <em>
-                        Qualitative comparison of calcified plaque segmentation results across baseline networks and MDNet.
-                    </em>
-                </div>
-            </div>
-
-            <div class="results-metrics">
-                <div class="metric-card">
-                    <div class="metric-value">0.84</div>
-                    <div class="metric-label">Dice Score (0.8396, ResNet50)</div>
-                </div>
-
-                <div class="metric-card">
-                    <div class="metric-value">0.76</div>
-                    <div class="metric-label">mIoU (0.7597, ResNet50)</div>
-                </div>
-
-                <div class="metric-card">
-                    <div class="metric-value">6,501 MB</div>
-                    <div class="metric-label">GPU Memory (-113 MB vs. DANet)</div>
-                </div>
-
-                <div class="metric-card">
-                    <div class="metric-value">+0.0325</div>
-                    <div class="metric-label">Dice Gain vs. DANet (ResNet50)</div>
-                </div>
+            <div class="figure-caption">
+                <em>
+                    Qualitative comparison of calcified plaque segmentation results across baseline networks and MDNet (ResNet50).
+                </em>
             </div>
         </div>
-
+        
         <h2>My Contribution</h2>
         <div class="section-card">
             <p>
