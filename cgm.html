@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- rebuild -->
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
@@ -102,30 +101,19 @@
             padding: 26px 28px;
             margin-bottom: 26px;
         }
+
         .project-meta {
-        
             color: #666;
-        
             font-size: 0.95rem;
-        
             margin-bottom: 12px;
         }
+
         .subtitle {
             font-size: 1.05rem;
             color: #444;
             margin-bottom: 16px;
         }
-        .dtw-comparison-wrap {
 
-            text-align: center;
-        }
-        
-        .dtw-comparison {
-        
-            width: 70%;
-        
-            max-width: 500px;
-        }
         .badge-row {
             display: flex;
             flex-wrap: wrap;
@@ -161,7 +149,7 @@
         }
 
         .stat-number {
-            font-size: 2rem;
+            font-size: 1.85rem;
             font-weight: 700;
             color: var(--ucsf-blue);
             margin-bottom: 0;
@@ -170,7 +158,7 @@
         .stat-label {
             font-size: 0.9rem;
             color: #666;
-            margin-top: 2px;
+            margin-top: 4px;
         }
 
         .section-card {
@@ -181,117 +169,119 @@
             margin-top: 18px;
         }
 
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-
-        .info-card {
-            background: white;
-            border: 1px solid #e6e6e6;
-            border-radius: 14px;
-            padding: 16px 16px 14px;
-        }
-
-        .info-title {
-            font-weight: 700;
-            color: var(--ucsf-blue);
-            margin-bottom: 8px;
-        }
-
-        .figure-placeholder {
-            border: 2px dashed #b9cbe0;
-            background: #f8fbff;
-            border-radius: 14px;
-            min-height: 260px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-            text-align: center;
-            color: #46627c;
-        }
-
-        .figure-placeholder.small {
-            min-height: 180px;
-        }
-
-        .modal {
-        
-            display: none;
-        
-            position: fixed;
-        
-            z-index: 9999;
-        
-            left: 0;
-            top: 0;
-        
-            width: 100%;
-            height: 100%;
-        
-            background: rgba(0,0,0,0.8);
-        }
-        
-        .modal-content {
-        
-            display: block;
-        
-            margin: 50px auto;
-        
-            max-width: 90%;
-            max-height: 85%;
-        }
-        
-        .close {
-        
-            position: absolute;
-        
-            top: 20px;
-            right: 40px;
-        
-            color: white;
-        
-            font-size: 40px;
-        
-            cursor: pointer;
-        }
-        
-        .close:hover {
-            opacity: 0.7;
-        }
-        .workflow-block,
-        .results-block {
+        .workflow-block {
             background: #fafafa;
             border: 1px solid #e8e8e8;
             border-radius: 16px;
             padding: 18px;
         }
 
-        .repo-container {
-            margin-top: 30px;
-            display: flex;
-            justify-content: flex-start;
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 18px;
+            align-items: stretch;
         }
 
-        .repo-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: #05203a;
-            color: white !important;
-            padding: 14px 22px;
-            border-radius: 10px;
+        .dtw-comparison-wrap {
+            text-align: center;
+            margin-top: 14px;
+        }
+
+        .dtw-comparison {
+            width: 70%;
+            max-width: 460px;
+            height: auto;
+        }
+
+        .study-figure {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .figure-caption {
+            margin-top: 10px;
+            width: 100%;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .results-subtitle {
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin: -8px 0 14px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .kpi-card {
+            background: white;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            padding: 16px 14px;
+            text-align: center;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .kpi-value {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--ucsf-blue);
+            line-height: 1.25;
+        }
+
+        .kpi-label {
+            font-size: 0.88rem;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .result-viewer {
+            position: relative;
+        }
+
+        .viewer-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            cursor: pointer;
+            font-size: 20px;
+            color: #005587;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .viewer-btn:hover {
+            background: white;
+        }
+
+        .viewer-btn:first-child {
+            left: 10px;
+        }
+
+        .viewer-btn:last-child {
+            right: 10px;
+        }
+
+        .viewer-counter {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 10px;
             font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .repo-button:hover {
-            background: #0b3b67;
-            text-decoration: none;
-            transform: translateY(-2px);
         }
 
         .footer {
@@ -305,6 +295,11 @@
         .footer-content {
             width: min(1100px, 92%);
             margin: 0 auto;
+        }
+
+        .footer h3 {
+            color: white;
+            margin-bottom: 10px;
         }
 
         .footer a {
@@ -329,198 +324,10 @@
             gap: 6px;
         }
 
-        .two-col {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 18px;
-    align-items: stretch;
-}
-.result-viewer {
-
-    position: relative;
-}
-
-.viewer-btn {
-
-    position: absolute;
-
-    top: 50%;
-
-    transform: translateY(-50%);
-
-    width: 36px;
-    height: 36px;
-
-    border: none;
-
-    border-radius: 50%;
-
-    background: rgba(255,255,255,0.9);
-
-    cursor: pointer;
-
-    font-size: 20px;
-
-    color: #005587;
-
-    z-index: 10;
-}
-
-.viewer-btn:hover {
-
-    background: white;
-}
-
-.viewer-btn:first-child {
-
-    left: 10px;
-}
-
-.viewer-btn:last-child {
-
-    right: 10px;
-}
-.dataset-visual {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.dataset-figure-wrap {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.study-figure {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 12px;
-    background: white;
-}
-
-.figure-caption {
-    margin-top: 10px;
-    width: 100%;
-    color: var(--muted);
-    font-size: 0.92rem;
-}
-
-.caption-title {
-    text-align: center;
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-
-.caption-body {
-    text-align: left;
-    line-height: 1.6;
-}
-
-        .figure-container {
-
-    position: relative;
-}
-
-.back-figure-btn {
-
-    position: absolute;
-
-    top: 2px;
-    left: 2px;
-
-    background: transparent;
-
-    border: none;
-
-    color: #999;
-
-    font-size: 18px;
-
-    cursor: pointer;
-
-    padding: 0;
-
-    width: auto;
-    height: auto;
-}
-
-        .results-layout {
-
-            display: grid;
-        
-            grid-template-columns: 4fr 1fr;
-        
-            gap: 20px;
-        
-            margin-top: 20px;
-        
-            align-items: start;
-        }
-        
-        .results-metrics {
-        
-            background: #fafafa;
-        
-            border: 1px solid #e8e8e8;
-        
-            border-radius: 16px;
-        
-            padding: 20px;
-        
-            height: 100%;
-        }
-        
-        .metric-card {
-        
-        background: white;
-        
-        border: 1px solid #e6e6e6;
-        
-        border-radius: 12px;
-        
-        padding: 18px;
-        
-        text-align: center;
-        
-        margin-bottom: 14px;
-        
-        }
-        
-        .metric-value {
-        
-        
-        font-size: 1.8rem;
-        
-        font-weight: 700;
-        
-        color: #005587;
-        
-        
-        }
-        
-        .metric-label {
-        
-        
-        color: #666;
-        
-        margin-top: 4px;
-        
-        
-        }
-
-
-.back-figure-btn:hover {
-
-    background: rgba(0,0,0,0.9);
-}
         @media (max-width: 900px) {
             .stats-grid,
             .two-col,
-            .grid-2,
-            .method-grid {
+            .kpi-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -535,494 +342,298 @@
         }
     </style>
 </head>
+
 <body>
-<div class="main-content">
-<a href="index.html" class="back-link">← Back to Home</a>
-<div class="hero">
+    <div class="main-content">
+        <a href="index.html" class="back-link">← Back to Home</a>
 
-    <h1>Personalized Continuous Glucose Monitoring</h1>
+        <div class="hero">
+            <h1>Personalized Continuous Glucose Monitoring</h1>
 
-    <div class="project-meta">
-        Undergraduate Research Project • Hangzhou Dianzi University • Oct 2023 – May 2024
-    </div>
-
-    <p class="subtitle">
-        A personalized continuous glucose monitoring framework integrating
-        BiLSTM prediction, Dynamic Time Warping, online learning, and
-        anomaly detection to improve monitoring accuracy and reduce false alarms.
-    </p>
-
-    <div class="badge-row">
-        <span class="badge">CGM</span>
-        <span class="badge">BiLSTM</span>
-        <span class="badge">Online Learning</span>
-        <span class="badge">Dynamic Time Warping</span>
-        <span class="badge">Anomaly Detection</span>
-    </div>
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <div class="stat-number">7 Days</div>
-            <div class="stat-label">Monitoring Duration</div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-number">80k+</div>
-            <div class="stat-label">Measurements</div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-number">90%</div>
-            <div class="stat-label">Alarm Accuracy</div>
-        </div>        
-
-    </div>
-
-</div>
-
-
-<h2>Why It Matters</h2>
-
-<div class="section-card">
-
-    <p>
-        Continuous glucose monitoring systems measure interstitial glucose rather than
-        blood glucose directly, introducing physiological lag and potential prediction
-        errors. In addition, conventional threshold-based alarms often generate false
-        alerts caused by environmental fluctuations rather than true glycemic events.
-    </p>
-
-    <p>
-        This project developed a personalized monitoring framework to improve glucose
-        prediction accuracy, estimate dynamic lag, and reduce false alarms in long-term
-        CGM monitoring.
-    </p>
-
-</div>
-
-
-<h2>Framework</h2>
-
-<div class="workflow-block">
-
-    <!-- Figure Placeholder -->
-    <img src="CGM Flowchart.png"
-         alt="Framework"
-         class="study-figure">
-
-    <div class="figure-caption">
-
-        <em>
-            Overall workflow of the personalized continuous glucose monitoring framework.
-        </em>
-
-    </div>
-
-</div>
-
-
-<h2>Prediction Module</h2>
-
-<div class="two-col">
-
-    <div class="section-card">
-
-        <h3>BiLSTM Prediction</h3>
-    
-            <p>
-                A Bidirectional Long Short-Term Memory (BiLSTM) network was used to model
-                temporal glucose dynamics and generate short-term glucose forecasts from
-                continuous CGM measurements.
-            </p>
-        
-            <h3>Online Learning Update</h3>
-        
-            <p>
-                Online learning continuously updated model parameters as new monitoring
-                data became available, allowing rapid adaptation without full model retraining.
-            </p>
-        
-            <h3>
-                <a href="#"
-                   onclick="showDTW(); return false;">
-                   DTW-based Lag Correction
-                </a>
-            </h3>
-        
-            <p>
-                Dynamic Time Warping (DTW) was applied to estimate physiological delay
-                and align predicted CGM signals with blood glucose measurements,
-                enabling personalized correction of time lag.
-            </p>
-    
-    </div>
-
-    <div>
-        <div id="bilstm-panel">
-    
-            <div class="workflow-block">
-    
-                <img src="LSTM.jpg"
-                     alt="LSTM Cell"
-                     class="study-figure">
-    
-                <div class="figure-caption">
-                    <em>
-                        Structure of a standard LSTM cell.
-                    </em>
-                </div>
-    
-                <hr style="margin:20px 0;border:none;border-top:1px solid #e8e8e8;">
-    
-                <img src="bilstm.png"
-                     alt="BiLSTM Architecture"
-                     class="study-figure">
-    
-                <div class="figure-caption">
-                    <em>
-                        Bidirectional LSTM architecture used for glucose prediction.
-                    </em>
-                </div>
-    
+            <div class="project-meta">
+                Undergraduate Thesis Project • Hangzhou Dianzi University • Oct 2023 – May 2024
             </div>
-    
-        </div>
-        <div id="dtw-panel" style="display:none;">
-        
-            <div class="workflow-block figure-container">
-        
-                <button class="back-figure-btn"
-                        onclick="showBiLSTM()">
-                    ×
-                </button>
-        
-                <img src="fastdtw.png"
-                     alt="Fast DTW"
-                     class="study-figure">
-    
-                <div class="figure-caption">
-    
-                    <em>
-                        Fast-DTW alignment process across multiple resolutions.
-                    </em>
-    
-                </div>
-    
-                <div style="margin-top:16px;">
-    
-                    <h3 style="margin-top:0;">Fast-DTW Principle</h3>
 
-                    <p>
-                    Fast-DTW accelerates alignment by restricting
-                    the search space to regions near a coarse-resolution
-                    alignment path.
-                    </p>
-                    
-                    <p>
-                    Compared with standard DTW, it reduces
-                    computational complexity from O(N²) to O(N),
-                    making real-time lag estimation feasible for
-                    continuous glucose monitoring applications.
-                    </p>
+            <p class="subtitle">
+                An undergraduate thesis analyzing 80,000+ continuous glucose monitoring readings across three distinct components:
+                online BiLSTM prediction of subcutaneous sensor trajectories, separate retrospective Dynamic Time Warping (DTW)
+                alignment with reference blood glucose, and exploratory anomaly detection (OCSVM/MCD).
+            </p>
 
-                    <div class="dtw-comparison-wrap">
-
-                        <img src="dtwN.png"
-                             class="dtw-comparison">
-                    
-                        <div class="figure-caption">
-                    
-                            <em>
-                                Computational complexity of
-                                standard DTW and Fast-DTW.
-                            </em>
-                    
-                        </div>
-                    
-                    </div>
-                    
-                    <p>
-                    The tradeoff is a near-optimal rather than globally
-                    optimal alignment path, with minimal accuracy loss
-                    in practice.
-                    </p>
-    
-                </div>
-    
+            <div class="badge-row">
+                <span class="badge">CGM</span>
+                <span class="badge">Online BiLSTM</span>
+                <span class="badge">Incremental Learning</span>
+                <span class="badge">Retrospective DTW</span>
+                <span class="badge">Exploratory Anomaly Detection</span>
             </div>
-    
-        </div>
-    
-    </div>
 
-</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">80,000+</div>
+                    <div class="stat-label">CGM Readings</div>
+                </div>
 
-<h2>Anomaly Detection</h2>
+                <div class="stat-card">
+                    <div class="stat-number">1.5s vs. 43s</div>
+                    <div class="stat-label">Online Update vs. Full Retraining</div>
+                </div>
 
-<div class="two-col">
-
-    <div class="section-card">
-
-        <h3>False Alarm Reduction</h3>
-
-        <p>
-        Continuous glucose monitoring systems are susceptible
-        to transient signal disturbances caused by environmental
-        factors, sensor artifacts, and physiological variability.
-        These fluctuations may trigger unnecessary glucose alarms
-        and reduce monitoring reliability.
-        </p>
-        
-        <h3>Anomaly Detection Framework</h3>
-        
-        <p>
-        To address this challenge, an anomaly detection framework
-        was developed to identify abnormal signal patterns before
-        alarm generation. The workflow integrates data preprocessing,
-        model training, anomaly evaluation, and alarm correction
-        into a unified monitoring pipeline.
-        </p>
-        
-        <h3>Detection Strategies</h3>
-        
-        <p>
-        Multiple anomaly detection methods were evaluated,
-        including MCD, OCSVM, Isolation Forest, KNN,
-        LOF, KDE, SVDD, and Gaussian Mixture Models.
-        These approaches represent different statistical
-        and machine learning strategies for identifying
-        abnormal glucose signal behavior.
-        </p>
-
-    </div>
-
-    <div class="workflow-block">
-
-        <img src="Abnormal Detection Flowchart.png"
-             alt="Anomaly Detection"
-             class="study-figure">
-
-        <div class="figure-caption">
-
-            <em>
-                Workflow of the false alarm detection and correction framework.
-            </em>
-
+                <div class="stat-card">
+                    <div class="stat-number">0.87</div>
+                    <div class="stat-label">Retrospective DTW R²</div>
+                </div>
+            </div>
         </div>
 
-    </div>
+        <h2>Why It Matters</h2>
+        <div class="section-card">
+            <p>
+                Continuous glucose monitoring (CGM) sensors measure interstitial glucose rather than blood glucose directly,
+                introducing physiological lag and temporal drift. In addition, ambient disturbances and sensor artifacts can
+                cause brief signal fluctuations over multi-day monitoring.
+            </p>
+            <p>
+                To investigate these challenges without conflating online forecasting with offline calibration, this thesis
+                evaluated three separate components across 80,000+ longitudinal readings: (1) online BiLSTM forecasting of
+                subcutaneous sensor trajectories with incremental parameter updates, (2) retrospective DTW alignment against
+                reference blood glucose, and (3) exploratory anomaly detection for transient signal fluctuations.
+            </p>
+        </div>
 
-</div>
-
-
-<h2>Results</h2>
-
-<div class="results-layout">
-
-    <div class="workflow-block">
-    
-        <div class="result-viewer">
-    
-            <button class="viewer-btn"
-                    onclick="prevFigure()">
-                ‹
-            </button>
-    
-            <img id="resultFigure"
-                 src="bilstmresult.png"
+        <h2>Framework Overview</h2>
+        <div class="workflow-block">
+            <img src="CGM Flowchart.png"
+                 alt="Overview of the CGM modeling workflow"
                  class="study-figure">
-    
-            <button class="viewer-btn"
-                    onclick="nextFigure()">
-                ›
-            </button>
-    
-        </div>
-    
-        <div id="resultCaption"
-             class="figure-caption">
-    
-            <em>
-BiLSTM prediction results compared with observed glucose measurements. The prediction curve closely overlaps the ground truth, achieving an MSE of 1.15×10⁻³.
-            </em>
-    
-        </div>
-    
-    </div>
 
-    <div class="results-metrics">
-
-        <h3>Performance</h3>
-
-        <div class="metric-card">
-
-            <div class="metric-value">
-                10⁻³
+            <div class="figure-caption">
+                <em>
+                    Conceptual overview of the CGM thesis stages. Online subcutaneous trajectory forecasting,
+                    retrospective DTW alignment against reference blood glucose, and exploratory anomaly detection
+                    were evaluated as separate components without cross-stage data leakage.
+                </em>
             </div>
-
-            <div class="metric-label">
-                Prediction MSE
-            </div>
-
         </div>
 
-        <!-- <div class="metric-card">
+        <h2>1. Online Prediction Module (BiLSTM)</h2>
+        <div class="two-col">
+            <div class="section-card">
+                <h3>Subcutaneous Trajectory Forecasting</h3>
+                <p>
+                    After Kalman filtering to smooth sensor noise, a Bidirectional Long Short-Term Memory (BiLSTM)
+                    network was trained to capture nonlinear temporal dynamics and generate short-term forecasts
+                    of subcutaneous CGM sensor trajectories.
+                </p>
 
-            <div class="metric-value">
-                6.0 min
+                <h3>Incremental Online Updating</h3>
+                <p>
+                    Rather than retraining from scratch as new sensor readings arrive, incremental online updating
+                    adjusts model parameters directly on incoming data—reducing update time from roughly
+                    <strong>43 seconds</strong> (full retraining) to <strong>1.5 seconds</strong> per update.
+                </p>
             </div>
 
-            <div class="metric-label">
-                Estimated Lag
+            <div class="workflow-block">
+                <img src="LSTM.jpg"
+                     alt="Structure of a standard LSTM cell"
+                     class="study-figure">
+
+                <div class="figure-caption">
+                    <em>Structure of a standard LSTM cell.</em>
+                </div>
+
+                <hr style="margin: 20px 0; border: none; border-top: 1px solid #e8e8e8;">
+
+                <img src="bilstm.png"
+                     alt="Bidirectional LSTM architecture"
+                     class="study-figure">
+
+                <div class="figure-caption">
+                    <em>Bidirectional LSTM architecture used for subcutaneous CGM trajectory forecasting.</em>
+                </div>
             </div>
-
-        </div> -->
-        <div class="metric-card">
-
-            <div class="metric-value">
-                30×
-            </div>
-
-            <div class="metric-label">
-                Faster Updates (vs. Retraining)
-            </div>
-
         </div>
-        <div class="metric-card">
 
-            <div class="metric-value">
-                80%+
+        <h2>2. Retrospective Lag Alignment (DTW)</h2>
+        <div class="two-col">
+            <div class="section-card">
+                <h3>Separate Retrospective Alignment</h3>
+                <p>
+                    Because reference blood glucose measurements are not continuously available during online inference,
+                    physiological lag between interstitial CGM signals and fingerstick blood glucose was examined in a
+                    separate offline, retrospective analysis. Cost-matrix alignment via Dynamic Time Warping (DTW)
+                    paired with a linear fit achieved <strong>R² = 0.87</strong> and <strong>RMSE = 0.37 mmol/L</strong>.
+                </p>
+
+                <h3>Fast-DTW Acceleration</h3>
+                <p>
+                    Fast-DTW restricts path search around a coarse-resolution alignment path, reducing computational
+                    complexity from <strong>O(N²)</strong> to <strong>O(N)</strong>. This substantially accelerates
+                    offline retrospective alignment across long multi-day sequences with minimal accuracy tradeoff.
+                </p>
+
+                <div class="dtw-comparison-wrap">
+                    <img src="dtwN.png"
+                         alt="Computational complexity comparison of standard DTW and Fast-DTW"
+                         class="dtw-comparison">
+
+                    <div class="figure-caption">
+                        <em>Computational complexity comparison of standard DTW and Fast-DTW.</em>
+                    </div>
+                </div>
             </div>
 
-            <div class="metric-label">
-                Alarm Accuracy
-            </div>
+            <div class="workflow-block">
+                <img src="fastdtw.png"
+                     alt="Fast-DTW multi-resolution alignment process"
+                     class="study-figure">
 
+                <div class="figure-caption">
+                    <em>Fast-DTW multi-resolution alignment process used for offline retrospective sequence alignment.</em>
+                </div>
+            </div>
         </div>
 
-    </div>
+        <h2>3. Exploratory Anomaly Detection</h2>
+        <div class="two-col">
+            <div class="section-card">
+                <h3>Flagging Brief Signal Disturbances</h3>
+                <p>
+                    Subcutaneous CGM readings can exhibit short-lived spikes caused by external environmental shifts
+                    or sensor artifacts rather than sustained glycemic excursions. As an exploratory component,
+                    unsupervised and one-class anomaly detection methods were investigated to identify transient
+                    signal fluctuations using a sliding-window preprocessing step.
+                </p>
 
-</div>
+                <h3>Comparative Exploration</h3>
+                <p>
+                    Eight algorithms were compared across multi-period validation sequences—highlighting
+                    <strong>One-Class SVM (OCSVM)</strong> and <strong>Minimum Covariance Determinant (MCD)</strong>
+                    alongside Isolation Forest, KNN, LOF, KDE, SVDD, and Gaussian Mixture Models (GMM).
+                </p>
+            </div>
 
+            <div class="workflow-block">
+                <img src="Abnormal Detection Flowchart.png"
+                     alt="Exploratory anomaly detection pipeline"
+                     class="study-figure">
 
-<h2>My Contribution</h2>
+                <div class="figure-caption">
+                    <em>Exploratory anomaly detection workflow evaluated across multi-period CGM validation sequences.</em>
+                </div>
+            </div>
+        </div>
 
-<div class="section-card">
-
-    <p>
-        I contributed to project design, data analysis, model evaluation,
-        result visualization, thesis writing, and defense preparation for
-        this project.
-    </p>
-
-</div>
-</div>
-<footer class="footer">
-
-    <div class="footer-content">
-
-        <p>
-            <strong>Zhengwei Zhang</strong>
+        <h2>Results</h2>
+        <p class="results-subtitle">
+            Summary metrics across the independent online forecasting and retrospective alignment evaluations; use arrows below to inspect result figures.
         </p>
 
-        <p>
-            Health Data Scientist | Biomedical AI Researcher
-        </p>
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-value">1.5s vs. 43s</div>
+                <div class="kpi-label">Online Update vs. Full Retraining</div>
+            </div>
 
-        <p>
-            zhengwei.zhang@ucsf.edu
-        </p>
+            <div class="kpi-card">
+                <div class="kpi-value">0.87</div>
+                <div class="kpi-label">Retrospective DTW R²</div>
+            </div>
 
-        <div class="mini-links">
-
-            <a href="https://github.com/你的GitHub">GitHub</a>
-
-            <a href="https://www.linkedin.com/in/你的LinkedIn">
-                LinkedIn
-            </a>
-
-            <a href="index.html">
-                Home
-            </a>
-
+            <div class="kpi-card">
+                <div class="kpi-value">0.37 mmol/L</div>
+                <div class="kpi-label">Retrospective DTW RMSE</div>
+            </div>
         </div>
 
+        <div class="workflow-block">
+            <div class="result-viewer">
+                <button class="viewer-btn" onclick="prevFigure()" aria-label="Previous figure">‹</button>
+
+                <img id="resultFigure"
+                     src="bilstmresult.png"
+                     alt="BiLSTM subcutaneous CGM trajectory forecasting result"
+                     class="study-figure">
+
+                <button class="viewer-btn" onclick="nextFigure()" aria-label="Next figure">›</button>
+            </div>
+
+            <div id="viewerCounter" class="viewer-counter">1 / 3</div>
+
+            <div id="resultCaption" class="figure-caption">
+                <em>
+                    BiLSTM forecasting of subcutaneous CGM sensor trajectories compared against observed readings, closely tracking nonlinear signal shifts.
+                </em>
+            </div>
+        </div>
+
+        <h2>My Contribution</h2>
+        <div class="section-card">
+            <p>
+                I independently designed and completed this undergraduate thesis—covering preprocessing across
+                80,000+ CGM measurements, BiLSTM trajectory forecasting with incremental online updating, separate
+                retrospective DTW alignment against reference blood glucose, exploratory benchmarking of anomaly
+                detection methods, result visualization, thesis writing, and defense.
+            </p>
+        </div>
     </div>
 
-</footer></body>
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Zhengwei Zhang</h3>
+            <p>Health Data Scientist | Biomedical AI Researcher</p>
+            <p><a href="mailto:zhangzw66688@gmail.com">zhangzw66688@gmail.com</a></p>
+            <div class="mini-links">
+                <a href="https://github.com/ZhangZwaa" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/zhengwei-zhang-8b51b8331/" target="_blank">LinkedIn</a>
+                <a href="index.html">Home</a>
+            </div>
+        </div>
+    </footer>
 
+    <script>
+        const figures = [
+            {
+                img: "bilstmresult.png",
+                alt: "BiLSTM subcutaneous CGM trajectory forecasting result",
+                caption: "BiLSTM forecasting of subcutaneous CGM sensor trajectories compared against observed readings, closely tracking nonlinear signal shifts."
+            },
+            {
+                img: "arimaresult.png",
+                alt: "ARIMA baseline forecasting result",
+                caption: "Static ARIMA baseline forecast with 95% confidence interval, illustrating linear extrapolation limitations during abrupt signal changes."
+            },
+            {
+                img: "abnormalresult.png",
+                alt: "Exploratory comparison of anomaly detection algorithms",
+                caption: "Exploratory comparison of eight anomaly detection algorithms (highlighting MCD and OCSVM) across four validation sequences collected from the same monitoring site under varying signal conditions."
+            }
+        ];
 
-<script>
+        let currentFigure = 0;
 
-function showDTW() {
+        function updateFigure() {
+            const imgEl = document.getElementById("resultFigure");
+            imgEl.src = figures[currentFigure].img;
+            imgEl.alt = figures[currentFigure].alt;
 
-    document.getElementById("bilstm-panel").style.display = "none";
-    document.getElementById("dtw-panel").style.display = "block";
+            document.getElementById("viewerCounter").textContent =
+                (currentFigure + 1) + " / " + figures.length;
 
-}
+            document.getElementById("resultCaption").innerHTML =
+                "<em>" + figures[currentFigure].caption + "</em>";
+        }
 
-function showBiLSTM() {
+        function nextFigure() {
+            currentFigure = (currentFigure + 1) % figures.length;
+            updateFigure();
+        }
 
-    document.getElementById("dtw-panel").style.display = "none";
-    document.getElementById("bilstm-panel").style.display = "block";
-
-}
-
-</script>
-<script>
-
-const figures = [
-
-{
-    img: "bilstmresult.png",
-
-    caption:
-    "BiLSTM prediction results compared with observed glucose measurements. The prediction curve closely overlaps the ground truth, achieving an MSE of 1.15×10⁻³."
-},
-
-{
-    img: "arimaresult.png",
-
-    caption:
-    "ARIMA forecasting result (MSE = 0.157). In comparison, the BiLSTM model achieved a substantially lower prediction error (MSE = 1.15×10⁻³)."
-},
-
-{
-    img: "abnormalresult.png",
-
-    caption:
-    "Accuracy comparison of multiple anomaly detection algorithms across four validation sequences collected from the same monitoring site at different time periods. The sequences represent both routine conditions and episodes containing elevated false alarms or abnormal glucose fluctuations."
-}
-
-];
-
-let currentFigure = 0;
-
-function updateFigure() {
-
-    document.getElementById("resultFigure").src =
-        figures[currentFigure].img;
-
-    document.getElementById("resultCaption").innerHTML =
-        "<em>" + figures[currentFigure].caption + "</em>";
-}
-
-function nextFigure() {
-
-    currentFigure =
-        (currentFigure + 1) % figures.length;
-
-    updateFigure();
-}
-
-function prevFigure() {
-
-    currentFigure =
-        (currentFigure - 1 + figures.length) % figures.length;
-
-    updateFigure();
-}
-
-</script>
-</div>
+        function prevFigure() {
+            currentFigure = (currentFigure - 1 + figures.length) % figures.length;
+            updateFigure();
+        }
+    </script>
+</body>
+</html>
