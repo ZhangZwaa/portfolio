@@ -183,17 +183,6 @@
             align-items: stretch;
         }
 
-        .dtw-comparison-wrap {
-            text-align: center;
-            margin-top: 14px;
-        }
-
-        .dtw-comparison {
-            width: 70%;
-            max-width: 460px;
-            height: auto;
-        }
-
         .study-figure {
             width: 100%;
             height: auto;
@@ -355,9 +344,9 @@
             </div>
 
             <p class="subtitle">
-                An undergraduate thesis analyzing 80,000+ continuous glucose monitoring readings across three distinct components:
-                online BiLSTM prediction of subcutaneous sensor trajectories, separate retrospective Dynamic Time Warping (DTW)
-                alignment with reference blood glucose, and exploratory anomaly detection (OCSVM/MCD).
+                A computational modeling study on continuous glucose monitoring signals, evaluating online-updating
+                BiLSTM forecasting for subcutaneous trajectories, separate retrospective DTW alignment against
+                reference blood glucose, and exploratory anomaly detection for transient signal disturbances.
             </p>
 
             <div class="badge-row">
@@ -389,15 +378,17 @@
         <h2>Why It Matters</h2>
         <div class="section-card">
             <p>
-                Continuous glucose monitoring (CGM) sensors measure interstitial glucose rather than blood glucose directly,
-                introducing physiological lag and temporal drift. In addition, ambient disturbances and sensor artifacts can
-                cause brief signal fluctuations over multi-day monitoring.
+                Continuous glucose monitoring (CGM) sensors track interstitial glucose rather than blood glucose
+                directly, introducing physiological lag and temporal drift over multi-day recordings. External
+                environmental shifts and sensor artifacts can also trigger brief signal fluctuations that
+                complicate interpretation.
             </p>
             <p>
-                To investigate these challenges without conflating online forecasting with offline calibration, this thesis
-                evaluated three separate components across 80,000+ longitudinal readings: (1) online BiLSTM forecasting of
-                subcutaneous sensor trajectories with incremental parameter updates, (2) retrospective DTW alignment against
-                reference blood glucose, and (3) exploratory anomaly detection for transient signal fluctuations.
+                This project addresses these challenges across 80,000+ longitudinal readings by separating online
+                forecasting from offline calibration. It applies an online-updating BiLSTM model to short-term
+                subcutaneous trajectory forecasting, evaluates physiological lag in a separate retrospective DTW
+                analysis against fingerstick blood glucose, and explores anomaly detection methods for
+                short-lived signal disturbances.
             </p>
         </div>
 
@@ -472,7 +463,7 @@
                     complexity from <strong>O(N²)</strong> to <strong>O(N)</strong>. This substantially accelerates
                     offline retrospective alignment across long multi-day sequences with minimal accuracy tradeoff.
                 </p>
-            </div></div>
+            </div>
 
             <div class="workflow-block">
                 <img src="dtw_alignment.png"
@@ -485,17 +476,6 @@
 
                 <hr style="margin: 20px 0; border: none; border-top: 1px solid #e8e8e8;">
 
-                <img src="fastdtw.png"
-                     alt="Fast-DTW multi-resolution alignment process"
-                     class="study-figure">
-
-                <div class="figure-caption">
-                    <em>Fast-DTW multi-resolution alignment process used for offline retrospective sequence alignment.</em>
-                </div>
-            </div>
-        </div>
-
-            <div class="workflow-block">
                 <img src="fastdtw.png"
                      alt="Fast-DTW multi-resolution alignment process"
                      class="study-figure">
@@ -533,8 +513,8 @@
                 <div class="figure-caption">
                     <em>Exploratory anomaly detection workflow evaluated across multi-period CGM validation sequences.</em>
                 </div>
-            </div>
-        </div> -->
+            </div> -->
+        </div>
 
         <h2>Results</h2>
         <p class="results-subtitle">
@@ -582,10 +562,10 @@
         <h2>My Contribution</h2>
         <div class="section-card">
             <p>
-                I independently designed and completed this undergraduate thesis—covering preprocessing across
-                80,000+ CGM measurements, BiLSTM trajectory forecasting with incremental online updating, separate
-                retrospective DTW alignment against reference blood glucose, exploratory benchmarking of anomaly
-                detection methods, result visualization, thesis writing, and defense.
+                I independently designed and carried out this undergraduate thesis across 80,000+ CGM measurements,
+                including signal preprocessing, online-updating BiLSTM forecasting, and separate retrospective DTW
+                alignment against reference blood glucose. I also benchmarked anomaly detection methods for
+                transient signal fluctuations, produced the figures, and completed the thesis writing and defense.
             </p>
         </div>
     </div>
