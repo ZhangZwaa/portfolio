@@ -640,10 +640,10 @@
         <h2>Methods</h2>
         <div class="section-card">
             <ul>
-                <li><strong>Data Harmonization &amp; Free-Text Classification (Python):</strong> Cleaned and reconciled multi-version 216-item survey data across 1,603 participants with quality-control checks, and built a Python workflow using a pretrained large language model to classify free-text responses into structured variables.</li>
-                <li><strong>Descriptive &amp; Univariate Screening (R):</strong> Characterized uneven sex and cancer distributions across the cohort and applied univariate logistic regression to screen exposures stratified by pathogenic variant (PV) status.</li>
-                <li><strong>Repeated LASSO Variable Selection (R):</strong> Applied stability-based LASSO-penalized variable selection (50 repeated runs) to address collinearity and retain robust predictors.</li>
-                <li><strong>Multivariable &amp; Subgroup Modeling (R):</strong> Fitted multivariable logistic regression models across cohort-wide, PV-stratified, and sex-specific (breast cancer and prostate cancer) subgroup analyses.</li>
+                <li><strong>Data Harmonization &amp; Free-Text Classification:</strong> Cleaned and reconciled multi-version 216-item survey data across 1,603 participants with quality-control checks, and built a Python workflow using a pretrained large language model to classify free-text responses into structured variables.</li>
+                <li><strong>Descriptive &amp; Univariate Screening:</strong> Characterized uneven sex and cancer distributions across the cohort and applied univariate logistic regression to screen exposures stratified by pathogenic variant (PV) status.</li>
+                <li><strong>Repeated LASSO Variable Selection:</strong> Applied stability-based LASSO-penalized variable selection (50 repeated runs) to address collinearity and retain robust predictors.</li>
+                <li><strong>Multivariable &amp; Subgroup Modeling:</strong> Fitted multivariable logistic regression models across cohort-wide, PV-stratified, and sex-specific (breast cancer and prostate cancer) subgroup analyses.</li>
             </ul>
 
             <div class="callout">
@@ -708,21 +708,17 @@
         <h2>My Contribution</h2>
         <div class="section-card">
             <p>
-                Led data analysis for the eGene Study—spanning multi-version survey harmonization and quality control,
-                Python LLM-assisted free-text classification, reproducible R statistical modeling (logistic regression
-                and LASSO-penalized variable selection across cohort-wide, PV-stratified, and sex-specific analyses),
-                data visualization, and collaboration with biostatisticians and clinicians to prepare the AACR 2026
-                poster presentation and manuscripts.
+                I led the data analysis for the eGene Study, including multi-version survey harmonization, quality control, and a Python workflow using a pretrained LLM to classify free-text responses. In R, I built analysis pipelines for logistic regression and LASSO variable selection across the full cohort, PV-stratified groups, and sex-specific subgroups. I also produced the figures and worked with biostatisticians and clinicians to interpret the results and prepare the AACR 2026 poster and manuscripts.
             </p>
         </div>
 
         <h2>Limitations</h2>
         <div class="section-card">
             <ul>
-                <li>Self-reported exposures and outcomes may introduce recall bias.</li>
-                <li>Non-random digital recruitment may limit generalizability to broader populations.</li>
-                <li>Missing genetic testing results reduce complete coverage of pathogenic variant (PV) status.</li>
-                <li>Certain stratified subgroup estimates remain imprecise due to modest subgroup sample sizes.</li>
+                <li><strong>Cross-sectional survey design:</strong> Collecting exposure and cancer history data at a single time point works well for generating hypotheses, but it leaves the timing between exposures and cancer onset open and cannot establish causality.</li>
+                <li><strong>Self-reported, multi-version data collection:</strong> Relying on a participant-reported questionnaire introduces potential recall bias and reporting error across exposures, clinical history, and self-reported pathogenic variant (PV) status. Differences across survey versions and unreturned or missing genetic test results also leave gaps in PV coverage.</li>
+                <li><strong>Enriched, non-random recruitment:</strong> Digital and clinic-based outreach produced a cohort enriched for hereditary cancer risk with uneven sex and cancer distributions, which limits generalizability to the broader population and leaves some stratified subgroups with modest sample sizes.</li>
+                <li><strong>Survey-only data scope:</strong> Questionnaire data alone cannot verify clinical records or explain the biological basis of individual risk differences, which would require longitudinal follow-up and linked clinical or biological data.</li>
             </ul>
         </div>
 
