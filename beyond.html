@@ -246,114 +246,94 @@
             border-radius: 14px;
         }
 
-        /* Lightbox Modal (Photo on top, read-only Note below) */
+        /* Lightbox Modal (Clean frameless caption & note below photo) */
         .lightbox {
             display: none;
             position: fixed;
             inset: 0;
             z-index: 1000;
             background: rgba(10, 18, 28, 0.92);
-            padding: 28px 68px 52px;
+            padding: 28px 68px 24px;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 14px;
         }
 
         .lightbox.open {
             display: flex;
         }
 
-        .lightbox-inner {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            max-width: min(1040px, 100%);
-            max-height: 86vh;
-            background: #111822;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-        }
-
         .lightbox-media {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #0b1017;
-            min-width: 0;
+            max-width: min(1080px, 100%);
             min-height: 0;
-            flex: 1 1 auto;
+            flex: 0 1 auto;
         }
 
         .lightbox-media img {
             max-width: 100%;
-            max-height: 84vh;
+            max-height: calc(100vh - 110px);
             width: auto;
             height: auto;
             display: block;
             object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
         }
 
-        .lightbox-inner.has-note .lightbox-media img {
-            max-height: 66vh;
+        .lightbox.has-note .lightbox-media img {
+            max-height: calc(100vh - 175px);
         }
 
-        .lightbox-note-panel {
+        .lightbox-caption {
             width: 100%;
+            max-width: min(820px, 100%);
             flex: 0 0 auto;
-            max-height: 22vh;
-            background: #ffffff;
-            color: var(--text);
-            padding: 15px 22px 17px;
-            overflow-y: auto;
-            border-top: 1px solid #e6e6e6;
-        }
-
-        .lightbox-note-panel.hidden {
-            display: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 1001;
         }
 
         .lightbox-meta-row {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px 10px;
-            margin-bottom: 8px;
-        }
-
-        .lightbox-meta-row.hidden {
-            display: none;
-        }
-
-        .lightbox-meta-date {
-            font-size: 0.82rem;
-            color: var(--muted);
-            font-weight: 600;
-        }
-
-        .lightbox-tags {
             display: inline-flex;
+            align-items: center;
+            justify-content: center;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 0.88rem;
         }
 
-        .lightbox-tag {
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: var(--ucsf-blue);
-            background: #eef5fb;
-            border: 1px solid #d7e7f5;
+        .lightbox-bottom-tag {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 999px;
-            padding: 1px 10px;
-            line-height: 1.5;
+            padding: 2px 11px;
+            line-height: 1.45;
         }
 
         .lightbox-note-text {
+            margin: 0;
+            max-width: min(720px, 100%);
+            max-height: 16vh;
+            overflow-y: auto;
+            color: rgba(255, 255, 255, 0.92);
             font-size: 0.95rem;
-            line-height: 1.68;
-            color: #2c2c2c;
+            line-height: 1.65;
+            text-align: center;
             white-space: pre-wrap;
             word-break: break-word;
-            margin: 0;
+        }
+
+        .lightbox-note-text.hidden {
+            display: none;
         }
 
         .lightbox-close {
@@ -405,31 +385,6 @@
             right: 14px;
         }
 
-        .lightbox-bottom-bar {
-            position: fixed;
-            bottom: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1001;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            max-width: 90vw;
-            color: rgba(255, 255, 255, 0.82);
-            font-size: 0.86rem;
-        }
-
-        .lightbox-bottom-tag {
-            font-size: 0.76rem;
-            color: rgba(255, 255, 255, 0.92);
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 999px;
-            padding: 2px 10px;
-        }
-
         .footer {
             background-color: var(--footer-bg);
             color: white;
@@ -466,24 +421,21 @@
 
         @media (max-width: 900px) {
             .lightbox {
-                padding: 56px 16px 52px;
-            }
-
-            .lightbox-inner {
-                max-height: 82vh;
+                padding: 56px 16px 22px;
+                gap: 12px;
             }
 
             .lightbox-media img {
-                max-height: 78vh;
+                max-height: calc(100vh - 140px);
             }
 
-            .lightbox-inner.has-note .lightbox-media img {
-                max-height: 58vh;
+            .lightbox.has-note .lightbox-media img {
+                max-height: calc(100vh - 210px);
             }
 
-            .lightbox-note-panel {
-                max-height: 24vh;
-                padding: 13px 16px 15px;
+            .lightbox-note-text {
+                font-size: 0.9rem;
+                max-height: 18vh;
             }
 
             .lightbox-nav {
@@ -533,21 +485,16 @@
         <button type="button" class="lightbox-close" onclick="event.stopPropagation(); closeLightbox();" aria-label="Close">×</button>
         <button type="button" class="lightbox-nav lightbox-prev" onclick="event.stopPropagation(); stepLightbox(-1);" aria-label="Previous photo">‹</button>
 
-        <div id="lightboxInner" class="lightbox-inner" onclick="event.stopPropagation()">
-            <div class="lightbox-media">
-                <img id="lightboxImg" src="" alt="Selected photograph">
-            </div>
-            <div id="lightboxNotePanel" class="lightbox-note-panel hidden">
-                <div id="lightboxMetaRow" class="lightbox-meta-row hidden">
-                    <span id="lightboxDate" class="lightbox-meta-date"></span>
-                    <div id="lightboxTags" class="lightbox-tags"></div>
-                </div>
-                <p id="lightboxNoteText" class="lightbox-note-text"></p>
-            </div>
+        <div class="lightbox-media">
+            <img id="lightboxImg" src="" alt="Selected photograph" onclick="event.stopPropagation()">
+        </div>
+
+        <div class="lightbox-caption">
+            <div id="lightboxMetaRow" class="lightbox-meta-row" onclick="event.stopPropagation()"></div>
+            <p id="lightboxNoteText" class="lightbox-note-text hidden" onclick="event.stopPropagation()"></p>
         </div>
 
         <button type="button" class="lightbox-nav lightbox-next" onclick="event.stopPropagation(); stepLightbox(1);" aria-label="Next photo">›</button>
-        <div id="lightboxBottomBar" class="lightbox-bottom-bar" onclick="event.stopPropagation()"></div>
     </div>
 
     <footer class="footer">
@@ -1027,14 +974,10 @@
         function showLightboxItem(index) {
             currentIndex = index;
             const item = activeLightboxList[currentIndex];
-            const innerEl = document.getElementById("lightboxInner");
+            const lb = document.getElementById("lightbox");
             const imgEl = document.getElementById("lightboxImg");
-            const notePanel = document.getElementById("lightboxNotePanel");
             const metaRow = document.getElementById("lightboxMetaRow");
-            const dateEl = document.getElementById("lightboxDate");
-            const tagsEl = document.getElementById("lightboxTags");
             const noteText = document.getElementById("lightboxNoteText");
-            const bottomBar = document.getElementById("lightboxBottomBar");
 
             imgEl.src = item.src;
             imgEl.alt = stripExt(item.file);
@@ -1043,43 +986,25 @@
             const hasNote = Boolean(item.note);
             const hasTags = Boolean(item.tags && item.tags.length);
 
-            innerEl.classList.toggle("has-note", hasNote);
+            lb.classList.toggle("has-note", hasNote);
+
+            const parts = [`<span>${currentIndex + 1} / ${activeLightboxList.length}</span>`];
+            if (prettyDate) {
+                parts.push(`<span>·</span><span>${escapeHtml(prettyDate)}</span>`);
+            }
+            if (hasTags) {
+                item.tags.forEach(t => {
+                    parts.push(`<span class="lightbox-bottom-tag">${escapeHtml(t)}</span>`);
+                });
+            }
+            metaRow.innerHTML = parts.join("");
 
             if (hasNote) {
-                notePanel.classList.remove("hidden");
-                const hasMeta = Boolean(prettyDate || hasTags);
-                metaRow.classList.toggle("hidden", !hasMeta);
-
-                dateEl.textContent = prettyDate;
-                dateEl.style.display = prettyDate ? "inline" : "none";
-
-                tagsEl.innerHTML = "";
-                if (hasTags) {
-                    tagsEl.style.display = "inline-flex";
-                    item.tags.forEach(t => {
-                        const span = document.createElement("span");
-                        span.className = "lightbox-tag";
-                        span.textContent = t;
-                        tagsEl.appendChild(span);
-                    });
-                } else {
-                    tagsEl.style.display = "none";
-                }
-
                 noteText.textContent = item.note;
-                bottomBar.innerHTML = `<span>${currentIndex + 1} / ${activeLightboxList.length}</span>`;
+                noteText.classList.remove("hidden");
             } else {
-                notePanel.classList.add("hidden");
-                const parts = [`<span>${currentIndex + 1} / ${activeLightboxList.length}</span>`];
-                if (prettyDate) {
-                    parts.push(`<span>·</span><span>${escapeHtml(prettyDate)}</span>`);
-                }
-                if (hasTags) {
-                    item.tags.forEach(t => {
-                        parts.push(`<span class="lightbox-bottom-tag">${escapeHtml(t)}</span>`);
-                    });
-                }
-                bottomBar.innerHTML = parts.join("");
+                noteText.textContent = "";
+                noteText.classList.add("hidden");
             }
         }
 
@@ -1094,6 +1019,7 @@
         function closeLightbox() {
             const lb = document.getElementById("lightbox");
             lb.classList.remove("open");
+            lb.classList.remove("has-note");
             document.body.style.overflow = "";
         }
 
@@ -1104,7 +1030,11 @@
         }
 
         document.getElementById("lightbox").addEventListener("click", (e) => {
-            if (e.target === e.currentTarget) {
+            if (
+                e.target === e.currentTarget ||
+                e.target.classList.contains("lightbox-media") ||
+                e.target.classList.contains("lightbox-caption")
+            ) {
                 closeLightbox();
             }
         });
