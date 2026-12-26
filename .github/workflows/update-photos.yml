@@ -1,0 +1,82 @@
+name: Update Photos Manifest
+
+on:
+  push:
+    paths:
+      - 'photos/**'
+      - '!photos/photos.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate photos/photos.json
+        run: |
+          python3 - << 'EOF'
+          import json, os, subprocess
+          from pathlib import Path
+
+          photos_dir = Path("photos")
+          photos_dir.mkdir(exist_ok=True)
+
+          exts = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"}
+          txt_map = {
+              p.stem.lower(): p
+              for p in photos_dir.iterdir()
+              if p.is_file() and p.suffix.lower() == ".txt"
+          }
+
+          def git_timestamp(path):
+              try:
+                  out = subprocess.check_output(
+                      ["git", "log", "-1", "--format=%ct", "--", str(path)],
+                      text=True
+                  ).strip()
+                  return int(out) if out else 0
+              except Exception:
+                  return 0
+
+          images = [
+              p for p in photos_dir.iterdir()
+              if p.is_file() and p.suffix.lower() in exts
+          ]
+          # Sort newest committed first, then by filename descending
+          images.sort(key=lambda p: (git_timestamp(p), p.name), reverse=True)
+
+          manifest = []
+          for img in images:
+              note_text = None
+              txt_path = txt_map.get(img.stem.lower())
+              if txt_path:
+                  raw = txt_path.read_text(encoding="utf-8", errors="replace").strip()
+                  if raw:
+                      note_text = raw
+              manifest.append({
+                  "file": img.name,
+                  "note": note_text
+              })
+
+          out_file = photos_dir / "photos.json"
+          out_file.write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          print(f"Wrote {len(manifest)} photos to {out_file}")
+          EOF
+
+      - name: Commit updated manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add photos/photos.json
+          git diff --cached --quiet || git commit -m "Auto-update photos manifest"
+          git push
