@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beyond Research | Zhengwei Zhang</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --ucsf-blue: #005587;
+            --text: #333;
+            --heading: #222;
+            --muted: #666;
+            --line: #e8e8e8;
+            --soft-bg: #fafafa;
+            --panel-bg: #f7fbff;
+            --panel-border: #e3edf5;
+            --footer-bg: #05203a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+        }
+
+        a {
+            color: var(--ucsf-blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        .main-content {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+            padding: 40px 0 60px;
+            flex: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #f7fbff 0%, #eef5fb 100%);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 26px 28px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            color: var(--ucsf-blue);
+            margin-bottom: 8px;
+            font-size: 2.1rem;
+        }
+
+        .subtitle {
+            font-size: 1.02rem;
+            color: #444;
+            margin-bottom: 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+            margin: 30px 0 20px;
+            gap: 12px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            color: var(--heading);
+            font-size: 1.45rem;
+        }
+
+        .photo-count {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* Masonry Grid (Flex Columns for Top-Down Newest-First Staggering) */
+        .masonry-grid {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .masonry-col {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f2f4f7;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.02);
+        }
+
+        .status-box {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--muted);
+            background: var(--soft-bg);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(10, 18, 28, 0.9);
+            padding: 28px 64px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-inner {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            max-width: min(1140px, 100%);
+            max-height: 88vh;
+            background: #111822;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .lightbox-media {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0b1017;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .lightbox-media img {
+            max-width: 100%;
+            max-height: 88vh;
+            width: auto;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .lightbox-note-panel {
+            width: 320px;
+            flex: 0 0 320px;
+            background: #ffffff;
+            color: var(--text);
+            padding: 24px 22px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid #e6e6e6;
+        }
+
+        .lightbox-note-panel.hidden {
+            display: none;
+        }
+
+        .lightbox-note-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ucsf-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .lightbox-note-text {
+            font-size: 0.96rem;
+            line-height: 1.75;
+            color: #333;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 0;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-size: 26px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-size: 26px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .lightbox-prev {
+            left: 14px;
+        }
+
+        .lightbox-next {
+            right: 14px;
+        }
+
+        .lightbox-counter {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .footer {
+            background-color: var(--footer-bg);
+            color: white;
+            padding: 36px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .footer a {
+            color: white;
+        }
+
+        .footer a:hover {
+            color: #d0d8e0;
+        }
+
+        .mini-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .lightbox {
+                padding: 56px 16px 44px;
+            }
+
+            .lightbox-inner {
+                flex-direction: column;
+                max-height: 86vh;
+            }
+
+            .lightbox-media img {
+                max-height: 60vh;
+            }
+
+            .lightbox-note-panel {
+                width: 100%;
+                flex: 0 1 auto;
+                max-height: 26vh;
+                border-left: none;
+                border-top: 1px solid #e6e6e6;
+                padding: 16px 18px;
+            }
+
+            .lightbox-nav {
+                width: 36px;
+                height: 36px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .main-content {
+                padding: 28px 0 44px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-content">
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <div class="hero">
+            <h1>Beyond Research</h1>
+            <p class="subtitle">
+                A personal corner outside of data science and academic work—starting with a casual collection
+                of photographs captured along the way. Click any photo to view it in full.
+            </p>
+        </div>
+
+        <div class="section-header">
+            <h2><i class="fas fa-camera" style="color: var(--ucsf-blue); margin-right: 8px; font-size: 1.2rem;"></i>Photography</h2>
+            <span id="photoCount" class="photo-count"></span>
+        </div>
+
+        <div id="galleryContainer">
+            <div class="status-box">Loading photos...</div>
+        </div>
+    </div>
+
+    <!-- Read-Only Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
+        <button type="button" class="lightbox-nav lightbox-prev" onclick="stepLightbox(-1)" aria-label="Previous photo">‹</button>
+
+        <div class="lightbox-inner" onclick="event.stopPropagation()">
+            <div class="lightbox-media">
+                <img id="lightboxImg" src="" alt="Selected photograph">
+            </div>
+            <div id="lightboxNotePanel" class="lightbox-note-panel hidden">
+                <div class="lightbox-note-label">Notes</div>
+                <p id="lightboxNoteText" class="lightbox-note-text"></p>
+            </div>
+        </div>
+
+        <button type="button" class="lightbox-nav lightbox-next" onclick="stepLightbox(1)" aria-label="Next photo">›</button>
+        <div id="lightboxCounter" class="lightbox-counter"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Zhengwei Zhang</h3>
+            <p>Health Data Scientist | Biomedical AI Researcher</p>
+            <p><a href="mailto:zhangzw66688@gmail.com">zhangzw66688@gmail.com</a></p>
+            <div class="mini-links">
+                <a href="https://github.com/ZhangZwaa" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/zhengwei-zhang-8b51b8331/" target="_blank">LinkedIn</a>
+                <a href="index.html">Home</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const GITHUB_OWNER = "ZhangZwaa";
+        const GITHUB_REPO = "portfolio";
+        const PHOTOS_DIR = "photos";
+        const IMAGE_EXT_RE = /\.(jpe?g|png|webp|avif|gif)$/i;
+
+        let photoItems = [];
+        let currentIndex = 0;
+        let lastColCount = 0;
+
+        function getColumnCount() {
+            const w = window.innerWidth;
+            if (w >= 960) return 3;
+            if (w >= 560) return 2;
+            return 1;
+        }
+
+        function stripExt(filename) {
+            return filename.replace(/\.[^.]+$/, "");
+        }
+
+        async function loadFromManifest() {
+            const res = await fetch(`${PHOTOS_DIR}/photos.json?t=${Date.now()}`, { cache: "no-store" });
+            if (!res.ok) throw new Error("No manifest");
+            const data = await res.json();
+            if (!Array.isArray(data)) throw new Error("Invalid manifest");
+            return data.map(item => ({
+                file: item.file,
+                src: `${PHOTOS_DIR}/${encodeURIComponent(item.file)}`,
+                note: typeof item.note === "string" ? item.note.trim() : null,
+                noteFile: item.noteFile || null
+            }));
+        }
+
+        async function loadFromGitHubAPI() {
+            const cacheKey = `gh_photos_${GITHUB_OWNER}_${GITHUB_REPO}`;
+            let files = null;
+
+            try {
+                const cached = sessionStorage.getItem(cacheKey);
+                if (cached) files = JSON.parse(cached);
+            } catch (e) {}
+
+            if (!files) {
+                const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${PHOTOS_DIR}`;
+                const res = await fetch(apiUrl);
+                if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+                files = await res.json();
+                try {
+                    sessionStorage.setItem(cacheKey, JSON.stringify(files));
+                } catch (e) {}
+            }
+
+            if (!Array.isArray(files)) return [];
+
+            const txtMap = new Map();
+            files.forEach(f => {
+                if (f.type === "file" && /\.txt$/i.test(f.name)) {
+                    txtMap.set(stripExt(f.name).toLowerCase(), f.name);
+                }
+            });
+
+            return files
+                .filter(f => f.type === "file" && IMAGE_EXT_RE.test(f.name))
+                .sort((a, b) => b.name.localeCompare(a.name))
+                .map(f => ({
+                    file: f.name,
+                    src: `${PHOTOS_DIR}/${encodeURIComponent(f.name)}`,
+                    note: undefined,
+                    noteFile: txtMap.get(stripExt(f.name).toLowerCase()) || null
+                }));
+        }
+
+        function renderMasonry(force) {
+            const container = document.getElementById("galleryContainer");
+            const countEl = document.getElementById("photoCount");
+
+            if (!photoItems.length) {
+                countEl.textContent = "";
+                container.innerHTML = '<div class="status-box">Photos coming soon.</div>';
+                return;
+            }
+
+            const colCount = getColumnCount();
+            if (!force && colCount === lastColCount) return;
+            lastColCount = colCount;
+
+            countEl.textContent = `${photoItems.length} ${photoItems.length === 1 ? "photo" : "photos"}`;
+
+            const grid = document.createElement("div");
+            grid.className = "masonry-grid";
+
+            const cols = [];
+            for (let c = 0; c < colCount; c++) {
+                const col = document.createElement("div");
+                col.className = "masonry-col";
+                cols.push(col);
+                grid.appendChild(col);
+            }
+
+            photoItems.forEach((item, idx) => {
+                const card = document.createElement("div");
+                card.className = "photo-item";
+                card.setAttribute("role", "button");
+                card.setAttribute("tabindex", "0");
+                card.setAttribute("aria-label", `Open photo ${idx + 1}`);
+
+                const img = document.createElement("img");
+                img.src = item.src;
+                img.alt = stripExt(item.file);
+                img.loading = "lazy";
+                img.decoding = "async";
+
+                card.appendChild(img);
+                card.addEventListener("click", () => openLightbox(idx));
+                card.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openLightbox(idx);
+                    }
+                });
+
+                cols[idx % colCount].appendChild(card);
+            });
+
+            container.innerHTML = "";
+            container.appendChild(grid);
+        }
+
+        async function resolveNote(item) {
+            if (item.note !== undefined) return item.note;
+            if (!item.noteFile) {
+                item.note = null;
+                return null;
+            }
+            try {
+                const res = await fetch(`${PHOTOS_DIR}/${encodeURIComponent(item.noteFile)}`);
+                if (!res.ok) {
+                    item.note = null;
+                    return null;
+                }
+                const text = (await res.text()).trim();
+                item.note = text || null;
+                return item.note;
+            } catch (e) {
+                item.note = null;
+                return null;
+            }
+        }
+
+        async function showLightboxItem(index) {
+            currentIndex = index;
+            const item = photoItems[currentIndex];
+            const imgEl = document.getElementById("lightboxImg");
+            const notePanel = document.getElementById("lightboxNotePanel");
+            const noteText = document.getElementById("lightboxNoteText");
+            const counter = document.getElementById("lightboxCounter");
+
+            imgEl.src = item.src;
+            imgEl.alt = stripExt(item.file);
+            counter.textContent = `${currentIndex + 1} / ${photoItems.length}`;
+
+            notePanel.classList.add("hidden");
+            noteText.textContent = "";
+
+            const note = await resolveNote(item);
+            if (currentIndex === index && note) {
+                noteText.textContent = note;
+                notePanel.classList.remove("hidden");
+            }
+        }
+
+        function openLightbox(index) {
+            const lb = document.getElementById("lightbox");
+            lb.classList.add("open");
+            document.body.style.overflow = "hidden";
+            showLightboxItem(index);
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById("lightbox");
+            lb.classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        function stepLightbox(delta) {
+            if (!photoItems.length) return;
+            const next = (currentIndex + delta + photoItems.length) % photoItems.length;
+            showLightboxItem(next);
+        }
+
+        document.getElementById("lightbox").addEventListener("click", closeLightbox);
+
+        document.addEventListener("keydown", (e) => {
+            const lb = document.getElementById("lightbox");
+            if (!lb.classList.contains("open")) return;
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowLeft") stepLightbox(-1);
+            if (e.key === "ArrowRight") stepLightbox(1);
+        });
+
+        window.addEventListener("resize", () => renderMasonry(false));
+
+        (async function initGallery() {
+            try {
+                try {
+                    photoItems = await loadFromManifest();
+                } catch (manifestErr) {
+                    photoItems = await loadFromGitHubAPI();
+                }
+                renderMasonry(true);
+            } catch (err) {
+                document.getElementById("galleryContainer").innerHTML =
+                    '<div class="status-box">Unable to load photos right now. Please make sure the <code>photos/</code> folder exists in the repository.</div>';
+            }
+        })();
+    </script>
+</body>
+</html>
