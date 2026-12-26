@@ -22,48 +22,234 @@ jobs:
       - name: Generate photos/photos.json
         run: |
           python3 - << 'EOF'
-          import json, os, subprocess
+          import csv, io, json, re, struct, subprocess
+          from datetime import datetime
           from pathlib import Path
 
           photos_dir = Path("photos")
           photos_dir.mkdir(exist_ok=True)
 
-          exts = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"}
-          txt_map = {
-              p.stem.lower(): p
-              for p in photos_dir.iterdir()
-              if p.is_file() and p.suffix.lower() == ".txt"
-          }
+          IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"}
+          DATE_FORMATS = [
+              "%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d",
+              "%Y/%m/%d %H:%M:%S", "%Y/%m/%d %H:%M", "%Y/%m/%d",
+              "%Y:%m:%d %H:%M:%S", "%Y:%m:%d",
+              "%m/%d/%Y %I:%M %p", "%m/%d/%Y %H:%M", "%m/%d/%Y",
+          ]
 
-          def git_timestamp(path):
+          def parse_date_str(val):
+              if not val:
+                  return None
+              s = str(val).strip()
+              if not s:
+                  return None
+              m = re.match(r"^(\d{4})[-:](\d{2})[-:](\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?", s)
+              if m and not re.search(r"[AP]M$", s, re.I):
+                  y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                  hh = int(m.group(4) or 0)
+                  mm = int(m.group(5) or 0)
+                  ss = int(m.group(6) or 0)
+                  try:
+                      dt = datetime(y, mo, d, hh, mm, ss)
+                      return int(dt.timestamp()), dt.strftime("%Y-%m-%d")
+                  except ValueError:
+                      pass
+              for fmt in DATE_FORMATS:
+                  try:
+                      dt = datetime.strptime(s, fmt)
+                      return int(dt.timestamp()), dt.strftime("%Y-%m-%d")
+                  except ValueError:
+                      continue
+              return None
+
+          def extract_exif_created_from_tiff(tiff_bytes):
+              if len(tiff_bytes) < 8:
+                  return None
+              endian = tiff_bytes[:2]
+              if endian == b"II":
+                  bo = "<"
+              elif endian == b"MM":
+                  bo = ">"
+              else:
+                  return None
+              if struct.unpack(bo + "H", tiff_bytes[2:4])[0] != 42:
+                  return None
+              ifd0_off = struct.unpack(bo + "I", tiff_bytes[4:8])[0]
+
+              def read_ifd(offset):
+                  entries = {}
+                  if offset + 2 > len(tiff_bytes):
+                      return entries
+                  count = struct.unpack(bo + "H", tiff_bytes[offset:offset+2])[0]
+                  pos = offset + 2
+                  for _ in range(count):
+                      if pos + 12 > len(tiff_bytes):
+                          break
+                      tag, typ, cnt, val_off = struct.unpack(bo + "HHII", tiff_bytes[pos:pos+12])
+                      pos += 12
+                      entries[tag] = (typ, cnt, val_off)
+                  return entries
+
+              def read_ascii(cnt, val_off):
+                  if cnt <= 4:
+                      return None
+                  if val_off + cnt <= len(tiff_bytes):
+                      return tiff_bytes[val_off:val_off+cnt].split(b"\x00")[0].decode("ascii", errors="ignore").strip()
+                  return None
+
+              ifd0 = read_ifd(ifd0_off)
+              if 0x8769 in ifd0:
+                  exif_ifd = read_ifd(ifd0[0x8769][2])
+                  # 0x9003 = DateTimeOriginal, 0x9004 = DateTimeDigitized (ignore 0x0132 ModifyDate)
+                  for tag in (0x9003, 0x9004):
+                      if tag in exif_ifd:
+                          _, cnt, val_off = exif_ifd[tag]
+                          raw = read_ascii(cnt, val_off)
+                          parsed = parse_date_str(raw)
+                          if parsed:
+                              return parsed
+              return None
+
+          def extract_embedded_created_date(path):
               try:
+                  data = path.read_bytes()
+              except Exception:
+                  return None
+
+              # 1. XMP metadata (PNG / JPEG / WebP / AVIF) - ignore ModifyDate
+              for pattern in (
+                  rb'exif:DateTimeOriginal\s*=\s*"([^"]+)"',
+                  rb'<exif:DateTimeOriginal>([^<]+)</exif:DateTimeOriginal>',
+                  rb'photoshop:DateCreated\s*=\s*"([^"]+)"',
+                  rb'<photoshop:DateCreated>([^<]+)</photoshop:DateCreated>',
+                  rb'xmp:CreateDate\s*=\s*"([^"]+)"',
+                  rb'<xmp:CreateDate>([^<]+)</xmp:CreateDate>',
+              ):
+                  m = re.search(pattern, data)
+                  if m:
+                      parsed = parse_date_str(m.group(1).decode("utf-8", errors="ignore"))
+                      if parsed:
+                          return parsed
+
+              # 2. JPEG EXIF
+              if data.startswith(b"\xff\xd8"):
+                  idx = data.find(b"Exif\x00\x00")
+                  if idx != -1:
+                      parsed = extract_exif_created_from_tiff(data[idx+6:idx+65536])
+                      if parsed:
+                          return parsed
+
+              # 3. PNG eXIf chunk
+              if data.startswith(b"\x89PNG\r\n\x1a\n"):
+                  pos = 8
+                  while pos + 8 <= len(data):
+                      length = struct.unpack(">I", data[pos:pos+4])[0]
+                      ctype = data[pos+4:pos+8]
+                      chunk_data = data[pos+8:pos+8+length]
+                      if ctype == b"eXIf":
+                          parsed = extract_exif_created_from_tiff(chunk_data)
+                          if parsed:
+                              return parsed
+                      elif ctype == b"IEND":
+                          break
+                      pos += 12 + length
+
+              return None
+
+          def git_first_added_date(path):
+              try:
+                  # Use first-added commit timestamp (created in repo), NOT last modified commit
                   out = subprocess.check_output(
-                      ["git", "log", "-1", "--format=%ct", "--", str(path)],
+                      ["git", "log", "--diff-filter=A", "--follow", "--format=%ct", "-1", "--", str(path)],
                       text=True
                   ).strip()
-                  return int(out) if out else 0
+                  if not out:
+                      lines = subprocess.check_output(
+                          ["git", "log", "--reverse", "--format=%ct", "--", str(path)],
+                          text=True
+                      ).strip().splitlines()
+                      out = lines[0] if lines else ""
+                  if out:
+                      ts = int(out)
+                      return ts, datetime.utcfromtimestamp(ts).strftime("%Y-%m-%d")
               except Exception:
-                  return 0
+                  pass
+              return 0, None
+
+          def read_notes_csv(csv_path):
+              if not csv_path.exists():
+                  return {}, {}
+              raw_bytes = csv_path.read_bytes()
+              text = None
+              for enc in ("utf-8-sig", "utf-8", "gb18030"):
+                  try:
+                      text = raw_bytes.decode(enc)
+                      break
+                  except UnicodeDecodeError:
+                      continue
+              if text is None:
+                  text = raw_bytes.decode("utf-8", errors="replace")
+
+              by_name = {}
+              by_stem = {}
+              reader = csv.DictReader(io.StringIO(text, newline=""))
+              for row in reader:
+                  if not row:
+                      continue
+                  norm = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
+                  fname = norm.get("file") or norm.get("filename") or norm.get("name") or ""
+                  if not fname:
+                      continue
+                  fname = Path(fname.replace("\\", "/")).name
+                  raw_tags = norm.get("tags") or norm.get("tag") or ""
+                  tags = []
+                  seen = set()
+                  for t in re.split(r"[;|,，；/]+", raw_tags):
+                      t_clean = t.strip()
+                      if t_clean and t_clean.lower() not in seen:
+                          seen.add(t_clean.lower())
+                          tags.append(t_clean)
+                  entry = {
+                      "tags": tags,
+                      "date": norm.get("date") or norm.get("created") or "",
+                      "note": norm.get("note") or norm.get("notes") or norm.get("caption") or "",
+                  }
+                  by_name[fname.lower()] = entry
+                  by_stem[Path(fname).stem.lower()] = entry
+              return by_name, by_stem
+
+          by_name, by_stem = read_notes_csv(photos_dir / "notes.csv")
 
           images = [
               p for p in photos_dir.iterdir()
-              if p.is_file() and p.suffix.lower() in exts
+              if p.is_file() and p.suffix.lower() in IMAGE_EXTS
           ]
-          # Sort newest committed first, then by filename descending
-          images.sort(key=lambda p: (git_timestamp(p), p.name), reverse=True)
 
           manifest = []
           for img in images:
-              note_text = None
-              txt_path = txt_map.get(img.stem.lower())
-              if txt_path:
-                  raw = txt_path.read_text(encoding="utf-8", errors="replace").strip()
-                  if raw:
-                      note_text = raw
+              meta = by_name.get(img.name.lower()) or by_stem.get(img.stem.lower()) or {}
+              tags = meta.get("tags", [])
+              note = meta.get("note", "").strip() or None
+
+              # Date priority: 1) Manual date in notes.csv -> 2) Embedded EXIF/XMP Created Date -> 3) Git first-added date
+              date_info = parse_date_str(meta.get("date"))
+              if not date_info:
+                  date_info = extract_embedded_created_date(img)
+              if not date_info:
+                  date_info = git_first_added_date(img)
+
+              ts, date_str = date_info if date_info else (0, None)
+
               manifest.append({
                   "file": img.name,
-                  "note": note_text
+                  "createdAt": ts,
+                  "date": date_str,
+                  "tags": tags,
+                  "note": note,
               })
+
+          # Sort newest to oldest by Date Created, then filename descending
+          manifest.sort(key=lambda item: (item["createdAt"], item["file"].lower()), reverse=True)
 
           out_file = photos_dir / "photos.json"
           out_file.write_text(
