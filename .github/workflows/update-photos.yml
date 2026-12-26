@@ -19,20 +19,21 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Generate photos/photos.json
+      - name: Sync photos/photos.json (incremental merge)
         run: |
           python3 - << 'EOF'
-          import csv, io, json, re, struct, subprocess
+          import json, re, struct, subprocess, sys
           from datetime import datetime
           from pathlib import Path
 
           photos_dir = Path("photos")
           photos_dir.mkdir(exist_ok=True)
+          manifest_path = photos_dir / "photos.json"
 
           IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"}
           DATE_FORMATS = [
-              "%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d",
-              "%Y/%m/%d %H:%M:%S", "%Y/%m/%d %H:%M", "%Y/%m/%d",
+              "%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d", "%Y-%m",
+              "%Y/%m/%d %H:%M:%S", "%Y/%m/%d %H:%M", "%Y/%m/%d", "%Y/%m",
               "%Y:%m:%d %H:%M:%S", "%Y:%m:%d",
               "%m/%d/%Y %I:%M %p", "%m/%d/%Y %H:%M", "%m/%d/%Y",
           ]
@@ -43,21 +44,24 @@ jobs:
               s = str(val).strip()
               if not s:
                   return None
-              m = re.match(r"^(\d{4})[-:](\d{2})[-:](\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?", s)
+              m = re.match(r"^(\d{4})[-/.:](\d{1,2})(?:[-/.:](\d{1,2}))?(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?", s)
               if m and not re.search(r"[AP]M$", s, re.I):
-                  y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                  y, mo = int(m.group(1)), int(m.group(2))
+                  d = int(m.group(3) or 1)
                   hh = int(m.group(4) or 0)
                   mm = int(m.group(5) or 0)
                   ss = int(m.group(6) or 0)
                   try:
                       dt = datetime(y, mo, d, hh, mm, ss)
-                      return int(dt.timestamp()), dt.strftime("%Y-%m-%d")
+                      fmt = "%Y-%m-%d" if m.group(3) else "%Y-%m"
+                      return int(dt.timestamp()), dt.strftime(fmt)
                   except ValueError:
                       pass
               for fmt in DATE_FORMATS:
                   try:
                       dt = datetime.strptime(s, fmt)
-                      return int(dt.timestamp()), dt.strftime("%Y-%m-%d")
+                      out_fmt = "%Y-%m" if fmt in ("%Y-%m", "%Y/%m") else "%Y-%m-%d"
+                      return int(dt.timestamp()), dt.strftime(out_fmt)
                   except ValueError:
                       continue
               return None
@@ -174,89 +178,86 @@ jobs:
                       return ts, datetime.utcfromtimestamp(ts).strftime("%Y-%m-%d")
               except Exception:
                   pass
-              return 0, None
+              return 0, ""
 
-          def read_notes_csv(csv_path):
-              if not csv_path.exists():
-                  return {}, {}
-              raw_bytes = csv_path.read_bytes()
-              text = None
-              for enc in ("utf-8-sig", "utf-8", "gb18030"):
+          def normalize_tags(raw_tags):
+              if isinstance(raw_tags, list):
+                  raw_list = [str(t) for t in raw_tags]
+              elif isinstance(raw_tags, str):
+                  raw_list = re.split(r"[;|,，；/]+", raw_tags)
+              else:
+                  raw_list = []
+              tags = []
+              seen = set()
+              for t in raw_list:
+                  tc = t.strip()
+                  if tc and tc.lower() not in seen:
+                      seen.add(tc.lower())
+                      tags.append(tc)
+              return tags
+
+          # Load existing photos.json safely: abort on syntax error so user notes are never wiped
+          existing_by_name = {}
+          if manifest_path.exists():
+              raw_text = manifest_path.read_text(encoding="utf-8-sig").strip()
+              if raw_text:
                   try:
-                      text = raw_bytes.decode(enc)
-                      break
-                  except UnicodeDecodeError:
-                      continue
-              if text is None:
-                  text = raw_bytes.decode("utf-8", errors="replace")
-
-              by_name = {}
-              by_stem = {}
-              reader = csv.DictReader(io.StringIO(text, newline=""))
-              for row in reader:
-                  if not row:
-                      continue
-                  norm = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
-                  fname = norm.get("file") or norm.get("filename") or norm.get("name") or ""
-                  if not fname:
-                      continue
-                  fname = Path(fname.replace("\\", "/")).name
-                  raw_tags = norm.get("tags") or norm.get("tag") or ""
-                  tags = []
-                  seen = set()
-                  for t in re.split(r"[;|,，；/]+", raw_tags):
-                      t_clean = t.strip()
-                      if t_clean and t_clean.lower() not in seen:
-                          seen.add(t_clean.lower())
-                          tags.append(t_clean)
-                  entry = {
-                      "tags": tags,
-                      "date": norm.get("date") or norm.get("created") or "",
-                      "note": norm.get("note") or norm.get("notes") or norm.get("caption") or "",
-                  }
-                  by_name[fname.lower()] = entry
-                  by_stem[Path(fname).stem.lower()] = entry
-              return by_name, by_stem
-
-          by_name, by_stem = read_notes_csv(photos_dir / "notes.csv")
+                      loaded = json.loads(raw_text)
+                  except json.JSONDecodeError as e:
+                      print(f"ERROR: photos/photos.json has invalid JSON syntax: {e}", file=sys.stderr)
+                      print("Aborting without modifying photos/photos.json to protect your notes.", file=sys.stderr)
+                      sys.exit(1)
+                  if not isinstance(loaded, list):
+                      print("ERROR: photos/photos.json must be a JSON array.", file=sys.stderr)
+                      sys.exit(1)
+                  for item in loaded:
+                      if isinstance(item, dict) and item.get("file"):
+                          fname = Path(str(item["file"]).replace("\\", "/")).name
+                          existing_by_name[fname.lower()] = item
 
           images = [
               p for p in photos_dir.iterdir()
               if p.is_file() and p.suffix.lower() in IMAGE_EXTS
           ]
 
-          manifest = []
+          merged = []
           for img in images:
-              meta = by_name.get(img.name.lower()) or by_stem.get(img.stem.lower()) or {}
-              tags = meta.get("tags", [])
-              note = meta.get("note", "").strip() or None
+              prev = existing_by_name.get(img.name.lower())
+              if prev is not None:
+                  # Preserve user-edited date, tags, note verbatim
+                  date_val = str(prev.get("date") or "").strip()
+                  tags_val = normalize_tags(prev.get("tags"))
+                  note_val = str(prev.get("note") or "").strip()
+              else:
+                  # Newly added image: auto-detect Date Created (skipping ModifyDate)
+                  date_info = extract_embedded_created_date(img) or git_first_added_date(img)
+                  date_val = date_info[1] if date_info and date_info[1] else ""
+                  tags_val = []
+                  note_val = ""
 
-              # Date priority: 1) Manual date in notes.csv -> 2) Embedded EXIF/XMP Created Date -> 3) Git first-added date
-              date_info = parse_date_str(meta.get("date"))
-              if not date_info:
-                  date_info = extract_embedded_created_date(img)
-              if not date_info:
-                  date_info = git_first_added_date(img)
+              parsed = parse_date_str(date_val)
+              sort_ts = parsed[0] if parsed else 0
 
-              ts, date_str = date_info if date_info else (0, None)
-
-              manifest.append({
-                  "file": img.name,
-                  "createdAt": ts,
-                  "date": date_str,
-                  "tags": tags,
-                  "note": note,
-              })
+              merged.append((
+                  sort_ts,
+                  img.name.lower(),
+                  {
+                      "file": img.name,
+                      "date": date_val,
+                      "tags": tags_val,
+                      "note": note_val,
+                  }
+              ))
 
           # Sort newest to oldest by Date Created, then filename descending
-          manifest.sort(key=lambda item: (item["createdAt"], item["file"].lower()), reverse=True)
+          merged.sort(key=lambda x: (x[0], x[1]), reverse=True)
+          final_list = [item[2] for item in merged]
 
-          out_file = photos_dir / "photos.json"
-          out_file.write_text(
-              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+          manifest_path.write_text(
+              json.dumps(final_list, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8"
           )
-          print(f"Wrote {len(manifest)} photos to {out_file}")
+          print(f"Synced {len(final_list)} photos to {manifest_path}")
           EOF
 
       - name: Commit updated manifest
