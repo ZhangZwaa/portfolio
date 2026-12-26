@@ -73,7 +73,7 @@
             flex-wrap: wrap;
             border-bottom: 2px solid #eee;
             padding-bottom: 10px;
-            margin: 8px 0 18px;
+            margin: 8px 0 22px;
             gap: 12px;
         }
 
@@ -169,28 +169,28 @@
             margin-left: 4px;
         }
 
-        /* Tag Group Sections */
-        .tag-group {
+        /* Date / Tag Group Sections */
+        .photo-group {
             margin-bottom: 34px;
         }
 
-        .tag-group:last-child {
+        .photo-group:last-child {
             margin-bottom: 0;
         }
 
-        .tag-group-title {
+        .group-title {
             display: flex;
             align-items: baseline;
             gap: 8px;
-            font-size: 1.08rem;
+            font-size: 1.12rem;
             font-weight: 700;
             color: var(--heading);
-            margin: 0 0 12px 0;
+            margin: 0 0 14px 0;
             padding-left: 10px;
             border-left: 3px solid var(--ucsf-blue);
         }
 
-        .tag-group-count {
+        .group-count {
             font-size: 0.84rem;
             font-weight: 400;
             color: var(--muted);
@@ -561,10 +561,16 @@
         const IMAGE_EXT_RE = /\.(jpe?g|png|webp|avif|gif)$/i;
         const UNTAGGED_KEY = "__UNTAGGED__";
         const UNTAGGED_LABEL = "Other";
+        const UNDATED_KEY = "__UNDATED__";
+        const UNDATED_LABEL = "Undated";
+        const MONTH_NAMES = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
 
         let allPhotos = [];
         let viewMode = "time";        // "time" | "tag"
-        let selectedTag = "ALL";      // "ALL" | tagName | UNTAGGED_KEY
+        let selectedTag = "ALL";      // "ALL" | tagKey | UNTAGGED_KEY
         let activeLightboxList = [];
         let currentIndex = 0;
         let lastColCount = 0;
@@ -580,12 +586,52 @@
             return filename.replace(/\.[^.]+$/, "");
         }
 
-        function formatDate(dateStr) {
-            if (!dateStr) return "";
-            const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-            if (!m) return dateStr;
-            const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-            return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+        function parseDateParts(dateStr, fallbackTs) {
+            if (dateStr) {
+                const s = String(dateStr).trim();
+                // YYYY-MM-DD, YYYY/MM/DD, YYYY:MM:DD, or YYYY-MM
+                let m = s.match(/^(\d{4})[-/.:](\d{1,2})(?:[-/.:](\d{1,2}))?/);
+                if (m) {
+                    const y = Number(m[1]);
+                    const mo = Number(m[2]);
+                    const d = m[3] ? Number(m[3]) : 1;
+                    if (mo >= 1 && mo <= 12) {
+                        return { year: y, month: mo, day: m[3] ? d : null };
+                    }
+                }
+                // US format: M/D/YYYY
+                m = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/);
+                if (m) {
+                    const mo = Number(m[1]);
+                    const d = Number(m[2]);
+                    const y = Number(m[3]);
+                    if (mo >= 1 && mo <= 12) {
+                        return { year: y, month: mo, day: d };
+                    }
+                }
+                const parsed = Date.parse(s);
+                if (!Number.isNaN(parsed)) {
+                    const dt = new Date(parsed);
+                    return { year: dt.getFullYear(), month: dt.getMonth() + 1, day: dt.getDate() };
+                }
+            }
+            if (fallbackTs && Number(fallbackTs) > 0) {
+                const dt = new Date(Number(fallbackTs) * 1000);
+                if (!Number.isNaN(dt.getTime())) {
+                    return { year: dt.getFullYear(), month: dt.getMonth() + 1, day: dt.getDate() };
+                }
+            }
+            return null;
+        }
+
+        function formatDate(dateStr, fallbackTs) {
+            const parts = parseDateParts(dateStr, fallbackTs);
+            if (!parts) return dateStr ? String(dateStr) : "";
+            if (parts.day) {
+                const d = new Date(parts.year, parts.month - 1, parts.day);
+                return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+            }
+            return `${MONTH_NAMES[parts.month - 1]} ${parts.year}`;
         }
 
         function sortNewestFirst(list) {
@@ -656,7 +702,10 @@
                     }
                 });
                 const dateRaw = obj.date || obj.created || "";
-                const parsedTs = dateRaw ? Math.floor(Date.parse(dateRaw) / 1000) || 0 : 0;
+                const parts = parseDateParts(dateRaw, 0);
+                const parsedTs = parts
+                    ? Math.floor(new Date(parts.year, parts.month - 1, parts.day || 1).getTime() / 1000)
+                    : 0;
                 const entry = {
                     tags,
                     date: dateRaw || null,
@@ -731,6 +780,44 @@
             return sortNewestFirst(items);
         }
 
+        function buildDateGroups() {
+            const groupMap = new Map();
+            const undated = [];
+
+            allPhotos.forEach(item => {
+                const parts = parseDateParts(item.date, item.createdAt);
+                if (!parts) {
+                    undated.push(item);
+                    return;
+                }
+                const key = `${parts.year}-${String(parts.month).padStart(2, "0")}`;
+                const sortKey = parts.year * 100 + parts.month;
+                if (!groupMap.has(key)) {
+                    groupMap.set(key, {
+                        key,
+                        sortKey,
+                        label: `${MONTH_NAMES[parts.month - 1]} ${parts.year}`,
+                        items: []
+                    });
+                }
+                groupMap.get(key).items.push(item);
+            });
+
+            const groups = Array.from(groupMap.values()).sort((a, b) => b.sortKey - a.sortKey);
+            groups.forEach(g => { g.items = sortNewestFirst(g.items); });
+
+            if (undated.length) {
+                groups.push({
+                    key: UNDATED_KEY,
+                    sortKey: 0,
+                    label: UNDATED_LABEL,
+                    items: sortNewestFirst(undated)
+                });
+            }
+
+            return groups;
+        }
+
         function buildTagGroups() {
             const tagMap = new Map();
             const untagged = [];
@@ -766,7 +853,7 @@
             return groups;
         }
 
-        function createMasonryElement(items, colCount) {
+        function createMasonryElement(items, colCount, lightboxList) {
             const grid = document.createElement("div");
             grid.className = "masonry-grid";
 
@@ -777,6 +864,8 @@
                 cols.push(col);
                 grid.appendChild(col);
             }
+
+            const navList = lightboxList || items;
 
             items.forEach((item, idx) => {
                 const card = document.createElement("div");
@@ -791,12 +880,14 @@
                 img.loading = "lazy";
                 img.decoding = "async";
 
+                const navIdx = lightboxList ? navList.indexOf(item) : idx;
+
                 card.appendChild(img);
-                card.addEventListener("click", () => openLightbox(items, idx));
+                card.addEventListener("click", () => openLightbox(navList, navIdx >= 0 ? navIdx : 0));
                 card.addEventListener("keydown", (e) => {
                     if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        openLightbox(items, idx);
+                        openLightbox(navList, navIdx >= 0 ? navIdx : 0);
                     }
                 });
 
@@ -862,6 +953,21 @@
             renderGallery(true);
         }
 
+        function renderGroups(container, groups, colCount, lightboxList) {
+            groups.forEach(group => {
+                const section = document.createElement("section");
+                section.className = "photo-group";
+
+                const heading = document.createElement("h3");
+                heading.className = "group-title";
+                heading.innerHTML = `${escapeHtml(group.label)} <span class="group-count">(${group.items.length})</span>`;
+
+                section.appendChild(heading);
+                section.appendChild(createMasonryElement(group.items, colCount, lightboxList));
+                container.appendChild(section);
+            });
+        }
+
         function renderGallery(force) {
             const container = document.getElementById("galleryContainer");
             const countEl = document.getElementById("photoCount");
@@ -882,7 +988,10 @@
 
             if (viewMode === "time") {
                 document.getElementById("tagBar").classList.add("hidden");
-                container.appendChild(createMasonryElement(allPhotos, colCount));
+                const dateGroups = buildDateGroups();
+                // Flattened list across month sections so Lightbox arrows browse smoothly through all photos
+                const flatTimeList = dateGroups.flatMap(g => g.items);
+                renderGroups(container, dateGroups, colCount, flatTimeList);
                 return;
             }
 
@@ -898,18 +1007,7 @@
                 return;
             }
 
-            visibleGroups.forEach(group => {
-                const section = document.createElement("section");
-                section.className = "tag-group";
-
-                const heading = document.createElement("h3");
-                heading.className = "tag-group-title";
-                heading.innerHTML = `${escapeHtml(group.label)} <span class="tag-group-count">(${group.items.length})</span>`;
-
-                section.appendChild(heading);
-                section.appendChild(createMasonryElement(group.items, colCount));
-                container.appendChild(section);
-            });
+            renderGroups(container, visibleGroups, colCount, null);
         }
 
         function showLightboxItem(index) {
@@ -925,7 +1023,7 @@
             imgEl.src = item.src;
             imgEl.alt = stripExt(item.file);
 
-            const prettyDate = formatDate(item.date);
+            const prettyDate = formatDate(item.date, item.createdAt);
             const hasNote = Boolean(item.note);
             const hasTags = Boolean(item.tags && item.tags.length);
 
