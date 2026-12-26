@@ -166,7 +166,66 @@
             border: 1px solid var(--line);
             border-radius: 14px;
             padding: 22px 22px 18px;
-            margin-top: 18px;
+        }
+
+        .section-card h3:first-child {
+            margin-top: 0;
+        }
+
+        .section-card p:last-child,
+        .section-card ul:last-child {
+            margin-bottom: 0;
+        }
+
+        .boundary-note {
+            margin-top: 14px;
+            padding: 12px 16px;
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-left: 4px solid var(--ucsf-blue);
+            border-radius: 8px;
+            font-size: 0.94rem;
+            color: #2f3e4d;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .module-card {
+            background: white;
+            border: 1px solid #e6e6e6;
+            border-top: 3px solid var(--ucsf-blue);
+            border-radius: 12px;
+            padding: 18px 18px 16px;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .module-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ucsf-blue);
+            background: #eef5fb;
+            border: 1px solid #d7e7f5;
+            border-radius: 999px;
+            padding: 2px 10px;
+            margin-bottom: 10px;
+        }
+
+        .module-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+            color: var(--heading);
+        }
+
+        .module-card p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: #555;
+            line-height: 1.6;
         }
 
         .workflow-block {
@@ -180,7 +239,7 @@
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
             gap: 18px;
-            align-items: stretch;
+            align-items: start;
         }
 
         .study-figure {
@@ -196,6 +255,12 @@
             width: 100%;
             color: var(--muted);
             font-size: 0.92rem;
+        }
+
+        .figure-divider {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #e8e8e8;
         }
 
         .results-subtitle {
@@ -315,6 +380,7 @@
 
         @media (max-width: 900px) {
             .stats-grid,
+            .module-grid,
             .two-col,
             .kpi-grid {
                 grid-template-columns: 1fr;
@@ -352,9 +418,11 @@
             <div class="badge-row">
                 <span class="badge">CGM</span>
                 <span class="badge">Online BiLSTM</span>
-                <span class="badge">Incremental Learning</span>
                 <span class="badge">Retrospective DTW</span>
                 <span class="badge">Exploratory Anomaly Detection</span>
+                <span class="badge">Python</span>
+                <span class="badge">scikit-learn</span>
+                <span class="badge">MATLAB</span>
             </div>
 
             <div class="stats-grid">
@@ -392,20 +460,59 @@
             </p>
         </div>
 
-        <!-- <h2>Framework Overview</h2>
-        <div class="workflow-block">
-            <img src="CGM Flowchart.png"
-                 alt="Overview of the CGM modeling workflow"
-                 class="study-figure">
+        <h2>Dataset &amp; Preprocessing</h2>
+        <div class="section-card">
+            <p>
+                The dataset contains 86,194 longitudinal CGM readings collected from a single participant under a
+                regular daily routine using third-generation electrochemical sensors placed across four body sites
+                (left/right arms and left/right abdomen), paired with fingerstick reference blood glucose
+                measurements. Primary modeling and multi-period validation analyses focused on the left-abdomen
+                sensor stream.
+            </p>
 
-            <div class="figure-caption">
-                <em>
-                    Conceptual overview of the CGM thesis stages. Online subcutaneous trajectory forecasting,
-                    retrospective DTW alignment against reference blood glucose, and exploratory anomaly detection
-                    were evaluated as separate components without cross-stage data leakage.
-                </em>
+            <ul>
+                <li><strong>Signal modalities:</strong> Raw subcutaneous electrochemical current (nA) for trajectory modeling, alongside fingerstick blood glucose (mmol/L) for offline retrospective alignment.</li>
+                <li><strong>Forecasting preprocessing:</strong> Kalman filtering was applied to raw CGM signals prior to initial BiLSTM training to attenuate high-frequency sensor noise.</li>
+                <li><strong>Anomaly preprocessing:</strong> A 5-step rectangular sliding-window average was applied separately to unfiltered sensor streams to preserve transient disturbance patterns for exploratory comparison.</li>
+            </ul>
+
+            <div class="boundary-note">
+                <strong>Evaluation Boundary:</strong> Online BiLSTM forecasting used only past and current
+                subcutaneous readings within the historical input window, without future observations or
+                real-time reference blood glucose labels. Fingerstick blood glucose measurements were used
+                exclusively in the separate retrospective DTW alignment analysis.
             </div>
-        </div> -->
+        </div>
+
+        <h2>Independent Analysis Modules</h2>
+        <div class="module-grid">
+            <div class="module-card">
+                <span class="module-tag">Module 1 • Online</span>
+                <h3>Online BiLSTM Forecasting</h3>
+                <p>
+                    Short-term forecasting of subcutaneous CGM trajectories with incremental parameter updates
+                    (1.5s online update vs. 43s full retraining) compared against a static ARIMA baseline.
+                </p>
+            </div>
+
+            <div class="module-card">
+                <span class="module-tag">Module 2 • Offline</span>
+                <h3>Retrospective DTW Alignment</h3>
+                <p>
+                    Separate offline alignment of interstitial CGM signals with fingerstick blood glucose using
+                    DTW/Fast-DTW and linear fitting (R² = 0.87, RMSE = 0.37 mmol/L).
+                </p>
+            </div>
+
+            <div class="module-card">
+                <span class="module-tag">Module 3 • Exploratory</span>
+                <h3>Exploratory Anomaly Detection</h3>
+                <p>
+                    Unsupervised and one-class comparison across eight algorithms (highlighting MCD and OCSVM)
+                    to flag transient signal fluctuations under imbalanced conditions.
+                </p>
+            </div>
+        </div>
 
         <h2>1. Online Prediction Module (BiLSTM)</h2>
         <div class="two-col">
@@ -413,15 +520,17 @@
                 <h3>Subcutaneous Trajectory Forecasting</h3>
                 <p>
                     After Kalman filtering to smooth sensor noise, a Bidirectional Long Short-Term Memory (BiLSTM)
-                    network was trained to capture nonlinear temporal dynamics and generate short-term forecasts
-                    of subcutaneous CGM sensor trajectories.
+                    network was trained to capture nonlinear temporal dynamics and generate short-term (30-step)
+                    forecasts of subcutaneous CGM trajectories, outperforming a static ARIMA(1,2,1) baseline
+                    during abrupt signal transitions.
                 </p>
 
                 <h3>Incremental Online Updating</h3>
                 <p>
                     Rather than retraining from scratch as new sensor readings arrive, incremental online updating
-                    adjusts model parameters directly on incoming data—reducing update time from roughly
-                    <strong>43 seconds</strong> (full retraining) to <strong>1.5 seconds</strong> per update.
+                    adjusts model parameters directly on incoming data, reducing update time from roughly
+                    <strong>43 seconds</strong> (full retraining over 50 epochs) to <strong>1.5 seconds</strong>
+                    per incremental update (30 epochs).
                 </p>
             </div>
 
@@ -434,7 +543,7 @@
                     <em>Structure of a standard LSTM cell.</em>
                 </div>
 
-                <hr style="margin: 20px 0; border: none; border-top: 1px solid #e8e8e8;">
+                <hr class="figure-divider">
 
                 <img src="bilstm.png"
                      alt="Bidirectional LSTM architecture"
@@ -451,31 +560,23 @@
             <div class="section-card">
                 <h3>Separate Retrospective Alignment</h3>
                 <p>
-                    Because reference blood glucose measurements are not continuously available during online inference,
-                    physiological lag between interstitial CGM signals and fingerstick blood glucose was examined in a
-                    separate offline, retrospective analysis. Cost-matrix alignment via Dynamic Time Warping (DTW)
-                    paired with a linear fit achieved <strong>R² = 0.87</strong> and <strong>RMSE = 0.37 mmol/L</strong>.
+                    Because reference blood glucose measurements are not continuously available during online
+                    inference, physiological lag between interstitial CGM signals and fingerstick blood glucose
+                    was analyzed in a separate offline, retrospective study. Cost-matrix alignment via Dynamic Time
+                    Warping (DTW) paired with a linear fit achieved <strong>R² = 0.87</strong> and
+                    <strong>RMSE = 0.37 mmol/L</strong> (evaluated in MATLAB).
                 </p>
 
                 <h3>Fast-DTW Acceleration</h3>
                 <p>
-                    Fast-DTW restricts path search around a coarse-resolution alignment path, reducing computational
-                    complexity from <strong>O(N²)</strong> to <strong>O(N)</strong>. This substantially accelerates
-                    offline retrospective alignment across long multi-day sequences with minimal accuracy tradeoff.
+                    Fast-DTW restricts path search around a coarse-resolution alignment path through coarsening,
+                    projection, and refinement, reducing computational complexity from <strong>O(N²)</strong> to
+                    <strong>O(N)</strong>. This substantially accelerates offline retrospective alignment across
+                    long multi-day sequences with minimal accuracy tradeoff.
                 </p>
             </div>
 
             <div class="workflow-block">
-                <img src="dtw_alignment.png"
-                     alt="Conceptual illustration of Dynamic Time Warping alignment between two time series"
-                     class="study-figure">
-
-                <div class="figure-caption">
-                    <em>Conceptual illustration of Dynamic Time Warping (DTW) alignment between two time-shifted sequences.</em>
-                </div>
-
-                <hr style="margin: 20px 0; border: none; border-top: 1px solid #e8e8e8;">
-
                 <img src="fastdtw.png"
                      alt="Fast-DTW multi-resolution alignment process"
                      class="study-figure">
@@ -487,33 +588,24 @@
         </div>
 
         <h2>3. Exploratory Anomaly Detection</h2>
-        <div class="two-col">
-            <div class="section-card">
-                <h3>Flagging Brief Signal Disturbances</h3>
-                <p>
-                    Subcutaneous CGM readings can exhibit short-lived spikes caused by external environmental shifts
-                    or sensor artifacts rather than sustained glycemic excursions. As an exploratory component,
-                    unsupervised and one-class anomaly detection methods were investigated to identify transient
-                    signal fluctuations using a sliding-window preprocessing step.
-                </p>
+        <div class="section-card">
+            <h3>Flagging Transient Signal Disturbances</h3>
+            <p>
+                Subcutaneous CGM readings can exhibit brief spikes caused by ambient temperature shifts or sensor
+                artifacts rather than sustained glycemic excursions. Because transient disturbances account for a
+                very small fraction of multi-day recordings relative to normal readings, unsupervised and one-class
+                anomaly detection methods were explored on sliding-window smoothed sequences.
+            </p>
 
-                <h3>Comparative Exploration</h3>
-                <p>
-                    Eight algorithms were compared across multi-period validation sequences—highlighting
-                    <strong>One-Class SVM (OCSVM)</strong> and <strong>Minimum Covariance Determinant (MCD)</strong>
-                    alongside Isolation Forest, KNN, LOF, KDE, SVDD, and Gaussian Mixture Models (GMM).
-                </p>
-            </div>
-
-            <!-- <div class="workflow-block">
-                <img src="Abnormal Detection Flowchart.png"
-                     alt="Exploratory anomaly detection pipeline"
-                     class="study-figure">
-
-                <div class="figure-caption">
-                    <em>Exploratory anomaly detection workflow evaluated across multi-period CGM validation sequences.</em>
-                </div>
-            </div> -->
+            <h3>Algorithm Comparison</h3>
+            <p>
+                Eight methods were compared across four validation sequences sampled from different time periods
+                at the left-abdomen monitoring site (spanning routine segments as well as episodes with frequent
+                disturbances or sustained elevations). The exploratory benchmark included <strong>Minimum
+                Covariance Determinant (MCD)</strong> and <strong>One-Class SVM (OCSVM)</strong> alongside
+                Isolation Forest, KNN, LOF, KDE, SVDD, and Gaussian Mixture Models (GMM), with MCD and RBF-kernel
+                OCSVM showing the most consistent behavior across sequences.
+            </p>
         </div>
 
         <h2>Results</h2>
@@ -540,14 +632,14 @@
 
         <div class="workflow-block">
             <div class="result-viewer">
-                <button class="viewer-btn" onclick="prevFigure()" aria-label="Previous figure">‹</button>
+                <button type="button" class="viewer-btn" onclick="prevFigure()" aria-label="Previous figure">‹</button>
 
                 <img id="resultFigure"
                      src="bilstmresult.png"
                      alt="BiLSTM subcutaneous CGM trajectory forecasting result"
                      class="study-figure">
 
-                <button class="viewer-btn" onclick="nextFigure()" aria-label="Next figure">›</button>
+                <button type="button" class="viewer-btn" onclick="nextFigure()" aria-label="Next figure">›</button>
             </div>
 
             <div id="viewerCounter" class="viewer-counter">1 / 3</div>
@@ -557,6 +649,16 @@
                     BiLSTM forecasting of subcutaneous CGM sensor trajectories compared against observed readings, closely tracking nonlinear signal shifts.
                 </em>
             </div>
+        </div>
+
+        <h2>Limitations</h2>
+        <div class="section-card">
+            <ul>
+                <li>Data were collected from a single participant under a regular routine, limiting generalizability to exercise, irregular schedules, or diabetic cohorts.</li>
+                <li>DTW lag alignment is strictly retrospective because continuous reference blood glucose is unavailable during online inference.</li>
+                <li>Anomaly detection was exploratory across four short validation sequences focused on elevated fluctuations rather than hypoglycemia or clinical alarm validation.</li>
+                <li>Models relied solely on subcutaneous CGM signals without auxiliary physiological covariates (such as heart rate, temperature, or activity), and live streaming deployment would require strictly causal windowing.</li>
+            </ul>
         </div>
 
         <h2>My Contribution</h2>
@@ -593,12 +695,12 @@
             {
                 img: "arimaresult.png",
                 alt: "ARIMA baseline forecasting result",
-                caption: "Static ARIMA baseline forecast with 95% confidence interval, illustrating linear extrapolation limitations during abrupt signal changes."
+                caption: "Static ARIMA(1,2,1) baseline forecast with 95% confidence interval, illustrating linear extrapolation limitations during abrupt signal changes."
             },
             {
                 img: "abnormalresult.png",
                 alt: "Exploratory comparison of anomaly detection algorithms",
-                caption: "Exploratory comparison of eight anomaly detection algorithms (highlighting MCD and OCSVM) across four validation sequences collected from the same monitoring site under varying signal conditions."
+                caption: "Exploratory comparison of eight anomaly detection algorithms (highlighting MCD and OCSVM) across four validation sequences collected from the left-abdomen monitoring site under varying signal conditions."
             }
         ];
 
