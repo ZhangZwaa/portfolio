@@ -354,6 +354,7 @@
             position: fixed;
             top: 18px;
             right: 24px;
+            z-index: 1002;
             width: 42px;
             height: 42px;
             border: none;
@@ -374,6 +375,7 @@
             position: fixed;
             top: 50%;
             transform: translateY(-50%);
+            z-index: 1002;
             width: 44px;
             height: 44px;
             border: none;
@@ -402,6 +404,7 @@
             bottom: 14px;
             left: 50%;
             transform: translateX(-50%);
+            z-index: 1001;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -522,8 +525,8 @@
 
     <!-- Read-Only Lightbox -->
     <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-        <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
-        <button type="button" class="lightbox-nav lightbox-prev" onclick="stepLightbox(-1)" aria-label="Previous photo">‹</button>
+        <button type="button" class="lightbox-close" onclick="event.stopPropagation(); closeLightbox();" aria-label="Close">×</button>
+        <button type="button" class="lightbox-nav lightbox-prev" onclick="event.stopPropagation(); stepLightbox(-1);" aria-label="Previous photo">‹</button>
 
         <div class="lightbox-inner" onclick="event.stopPropagation()">
             <div class="lightbox-media">
@@ -537,8 +540,8 @@
             </div>
         </div>
 
-        <button type="button" class="lightbox-nav lightbox-next" onclick="stepLightbox(1)" aria-label="Next photo">›</button>
-        <div id="lightboxBottomBar" class="lightbox-bottom-bar"></div>
+        <button type="button" class="lightbox-nav lightbox-next" onclick="event.stopPropagation(); stepLightbox(1);" aria-label="Next photo">›</button>
+        <div id="lightboxBottomBar" class="lightbox-bottom-bar" onclick="event.stopPropagation()"></div>
     </div>
 
     <footer class="footer">
@@ -1031,7 +1034,11 @@
             showLightboxItem(next);
         }
 
-        document.getElementById("lightbox").addEventListener("click", closeLightbox);
+        document.getElementById("lightbox").addEventListener("click", (e) => {
+            if (e.target === e.currentTarget) {
+                closeLightbox();
+            }
+        });
 
         document.addEventListener("keydown", (e) => {
             const lb = document.getElementById("lightbox");
