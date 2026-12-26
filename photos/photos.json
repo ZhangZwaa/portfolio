@@ -1,53 +1,54 @@
 [
   {
-    "file": "DSC05077.jpg",
-    "createdAt": 1798271132,
-    "date": "2025-08-16",
+    "file": "DSC05059.jpg",
+    "date": "2026-12-26",
     "tags": [],
-    "note": null
-  },
-  {
-    "file": "DSC04166.jpg",
-    "createdAt": 1798271132,
-    "date": "2025-08-13",
-    "tags": [],
-    "note": null
-  },
-  {
-    "file": "DSC03155.jpg",
-    "createdAt": 1798270636,
-    "date": "2025-07-16",
-    "tags": [],
-    "note": null
-  },
-  {
-    "file": "DSC00789.jpg",
-    "createdAt": 1798270636,
-    "date": "2025-05-17",
-    "tags": [],
-    "note": null
-  },
-  {
-    "file": "DSC01454.jpg",
-    "createdAt": 1798268391,
-    "date": "2025-05-22",
-    "tags": ["Golden Gate Bridge"],
-    "note": null
+    "note": ""
   },
   {
     "file": "DSC05282.JPG",
-    "createdAt": 1755455755,
     "date": "2025-08-17",
     "tags": [],
-    "note": null
+    "note": ""
   },
   {
-    "file": "DSC01342.jpg",
-    "createdAt": 1747872000,
+    "file": "DSC05077.jpg",
+    "date": "2025-08-16",
+    "tags": [],
+    "note": ""
+  },
+  {
+    "file": "DSC04166.jpg",
+    "date": "2025-08-13",
+    "tags": [],
+    "note": ""
+  },
+  {
+    "file": "DSC03155.jpg",
+    "date": "2025-07-16",
+    "tags": [],
+    "note": ""
+  },
+  {
+    "file": "DSC01454.jpg",
     "date": "2025-05-22",
     "tags": [
       "Golden Gate Bridge"
     ],
-    "note": null
+    "note": ""
+  },
+  {
+    "file": "DSC01342.jpg",
+    "date": "2025-05-22",
+    "tags": [
+      "Golden Gate Bridge"
+    ],
+    "note": ""
+  },
+  {
+    "file": "DSC00789.jpg",
+    "date": "2025-05-17",
+    "tags": [],
+    "note": ""
   }
 ]
