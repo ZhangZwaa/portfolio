@@ -586,6 +586,25 @@
             return filename.replace(/\.[^.]+$/, "");
         }
 
+        function normalizeTags(rawTags) {
+            let list = [];
+            if (Array.isArray(rawTags)) {
+                list = rawTags.map(t => String(t));
+            } else if (typeof rawTags === "string") {
+                list = rawTags.split(/[;|,，；/]+/);
+            }
+            const out = [];
+            const seen = new Set();
+            list.forEach(t => {
+                const tc = t.trim();
+                if (tc && !seen.has(tc.toLowerCase())) {
+                    seen.add(tc.toLowerCase());
+                    out.push(tc);
+                }
+            });
+            return out;
+        }
+
         function parseDateParts(dateStr, fallbackTs) {
             if (dateStr) {
                 const s = String(dateStr).trim();
@@ -594,9 +613,9 @@
                 if (m) {
                     const y = Number(m[1]);
                     const mo = Number(m[2]);
-                    const d = m[3] ? Number(m[3]) : 1;
+                    const d = m[3] ? Number(m[3]) : null;
                     if (mo >= 1 && mo <= 12) {
-                        return { year: y, month: mo, day: m[3] ? d : null };
+                        return { year: y, month: mo, day: d };
                     }
                 }
                 // US format: M/D/YYYY
@@ -624,6 +643,12 @@
             return null;
         }
 
+        function dateToSortKey(dateStr, fallbackTs) {
+            const parts = parseDateParts(dateStr, fallbackTs);
+            if (!parts) return 0;
+            return new Date(parts.year, parts.month - 1, parts.day || 1).getTime();
+        }
+
         function formatDate(dateStr, fallbackTs) {
             const parts = parseDateParts(dateStr, fallbackTs);
             if (!parts) return dateStr ? String(dateStr) : "";
@@ -636,86 +661,11 @@
 
         function sortNewestFirst(list) {
             return [...list].sort((a, b) => {
-                if ((b.createdAt || 0) !== (a.createdAt || 0)) {
-                    return (b.createdAt || 0) - (a.createdAt || 0);
+                if ((b.sortTs || 0) !== (a.sortTs || 0)) {
+                    return (b.sortTs || 0) - (a.sortTs || 0);
                 }
                 return b.file.localeCompare(a.file);
             });
-        }
-
-        function parseCSVText(text) {
-            const rows = [];
-            let row = [];
-            let field = "";
-            let inQuotes = false;
-            const clean = text.replace(/^\uFEFF/, "");
-            for (let i = 0; i < clean.length; i++) {
-                const c = clean[i];
-                if (inQuotes) {
-                    if (c === '"' && clean[i + 1] === '"') {
-                        field += '"';
-                        i++;
-                    } else if (c === '"') {
-                        inQuotes = false;
-                    } else {
-                        field += c;
-                    }
-                } else {
-                    if (c === '"') {
-                        inQuotes = true;
-                    } else if (c === ",") {
-                        row.push(field);
-                        field = "";
-                    } else if (c === "\r" || c === "\n") {
-                        if (c === "\r" && clean[i + 1] === "\n") i++;
-                        row.push(field);
-                        if (row.some(cell => cell.trim() !== "")) rows.push(row);
-                        row = [];
-                        field = "";
-                    } else {
-                        field += c;
-                    }
-                }
-            }
-            row.push(field);
-            if (row.some(cell => cell.trim() !== "")) rows.push(row);
-            if (rows.length < 2) return { byName: new Map(), byStem: new Map() };
-
-            const headers = rows[0].map(h => h.trim().toLowerCase());
-            const byName = new Map();
-            const byStem = new Map();
-
-            for (let r = 1; r < rows.length; r++) {
-                const obj = {};
-                headers.forEach((h, idx) => { obj[h] = (rows[r][idx] || "").trim(); });
-                const rawFile = obj.file || obj.filename || obj.name || "";
-                if (!rawFile) continue;
-                const fname = rawFile.replace(/\\/g, "/").split("/").pop();
-                const rawTags = obj.tags || obj.tag || "";
-                const tags = [];
-                const seen = new Set();
-                rawTags.split(/[;|,，；/]+/).forEach(t => {
-                    const tc = t.trim();
-                    if (tc && !seen.has(tc.toLowerCase())) {
-                        seen.add(tc.toLowerCase());
-                        tags.push(tc);
-                    }
-                });
-                const dateRaw = obj.date || obj.created || "";
-                const parts = parseDateParts(dateRaw, 0);
-                const parsedTs = parts
-                    ? Math.floor(new Date(parts.year, parts.month - 1, parts.day || 1).getTime() / 1000)
-                    : 0;
-                const entry = {
-                    tags,
-                    date: dateRaw || null,
-                    createdAt: parsedTs,
-                    note: (obj.note || obj.notes || obj.caption || "").trim() || null
-                };
-                byName.set(fname.toLowerCase(), entry);
-                byStem.set(stripExt(fname).toLowerCase(), entry);
-            }
-            return { byName, byStem };
         }
 
         async function loadFromManifest() {
@@ -723,18 +673,29 @@
             if (!res.ok) throw new Error("No manifest");
             const data = await res.json();
             if (!Array.isArray(data)) throw new Error("Invalid manifest");
-            return sortNewestFirst(data.map(item => ({
-                file: item.file,
-                src: `${PHOTOS_DIR}/${encodeURIComponent(item.file)}`,
-                createdAt: Number(item.createdAt) || 0,
-                date: item.date || null,
-                tags: Array.isArray(item.tags) ? item.tags.filter(Boolean) : [],
-                note: typeof item.note === "string" && item.note.trim() ? item.note.trim() : null
-            })));
+
+            const items = data
+                .filter(item => item && item.file)
+                .map(item => {
+                    const fname = String(item.file).replace(/\\/g, "/").split("/").pop();
+                    const dateStr = item.date ? String(item.date).trim() : "";
+                    const fallbackTs = Number(item.createdAt) || 0;
+                    return {
+                        file: fname,
+                        src: `${PHOTOS_DIR}/${encodeURIComponent(fname)}`,
+                        date: dateStr || null,
+                        fallbackTs,
+                        sortTs: dateToSortKey(dateStr, fallbackTs),
+                        tags: normalizeTags(item.tags),
+                        note: typeof item.note === "string" && item.note.trim() ? item.note.trim() : null
+                    };
+                });
+
+            return sortNewestFirst(items);
         }
 
         async function loadFromGitHubAPI() {
-            const cacheKey = `gh_photos_v2_${GITHUB_OWNER}_${GITHUB_REPO}`;
+            const cacheKey = `gh_photos_v3_${GITHUB_OWNER}_${GITHUB_REPO}`;
             let files = null;
 
             try {
@@ -754,30 +715,19 @@
 
             if (!Array.isArray(files)) return [];
 
-            let metaLookup = { byName: new Map(), byStem: new Map() };
-            try {
-                const csvRes = await fetch(`${PHOTOS_DIR}/notes.csv?t=${Date.now()}`, { cache: "no-store" });
-                if (csvRes.ok) {
-                    metaLookup = parseCSVText(await csvRes.text());
-                }
-            } catch (e) {}
-
-            const items = files
-                .filter(f => f.type === "file" && IMAGE_EXT_RE.test(f.name))
-                .map(f => {
-                    const meta = metaLookup.byName.get(f.name.toLowerCase()) ||
-                                 metaLookup.byStem.get(stripExt(f.name).toLowerCase()) || {};
-                    return {
+            return sortNewestFirst(
+                files
+                    .filter(f => f.type === "file" && IMAGE_EXT_RE.test(f.name))
+                    .map(f => ({
                         file: f.name,
                         src: `${PHOTOS_DIR}/${encodeURIComponent(f.name)}`,
-                        createdAt: meta.createdAt || 0,
-                        date: meta.date || null,
-                        tags: meta.tags || [],
-                        note: meta.note || null
-                    };
-                });
-
-            return sortNewestFirst(items);
+                        date: null,
+                        fallbackTs: 0,
+                        sortTs: 0,
+                        tags: [],
+                        note: null
+                    }))
+            );
         }
 
         function buildDateGroups() {
@@ -785,7 +735,7 @@
             const undated = [];
 
             allPhotos.forEach(item => {
-                const parts = parseDateParts(item.date, item.createdAt);
+                const parts = parseDateParts(item.date, item.fallbackTs);
                 if (!parts) {
                     undated.push(item);
                     return;
@@ -989,7 +939,6 @@
             if (viewMode === "time") {
                 document.getElementById("tagBar").classList.add("hidden");
                 const dateGroups = buildDateGroups();
-                // Flattened list across month sections so Lightbox arrows browse smoothly through all photos
                 const flatTimeList = dateGroups.flatMap(g => g.items);
                 renderGroups(container, dateGroups, colCount, flatTimeList);
                 return;
@@ -1023,7 +972,7 @@
             imgEl.src = item.src;
             imgEl.alt = stripExt(item.file);
 
-            const prettyDate = formatDate(item.date, item.createdAt);
+            const prettyDate = formatDate(item.date, item.fallbackTs);
             const hasNote = Boolean(item.note);
             const hasTags = Boolean(item.tags && item.tags.length);
 
