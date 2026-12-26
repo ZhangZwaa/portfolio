@@ -89,10 +89,17 @@
         .section-header {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: center;
+            flex-wrap: wrap;
             border-bottom: 2px solid #eee;
-            padding-bottom: 8px;
-            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            margin: 30px 0 18px;
+            gap: 12px;
+        }
+
+        .section-title-wrap {
+            display: flex;
+            align-items: baseline;
             gap: 12px;
         }
 
@@ -107,7 +114,109 @@
             color: var(--muted);
         }
 
-        /* Masonry Grid (Flex Columns for Top-Down Newest-First Staggering) */
+        /* Sort Switcher */
+        .view-controls {
+            display: inline-flex;
+            background: #f3f6f9;
+            border: 1px solid #dde6ef;
+            border-radius: 999px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .view-btn {
+            border: none;
+            background: transparent;
+            color: #556;
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .view-btn:hover {
+            color: var(--ucsf-blue);
+        }
+
+        .view-btn.active {
+            background: var(--ucsf-blue);
+            color: #fff;
+            box-shadow: 0 1px 4px rgba(0, 85, 135, 0.25);
+        }
+
+        /* Tag Filter Bar (visible in By Tag mode) */
+        .tag-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .tag-bar.hidden {
+            display: none;
+        }
+
+        .tag-pill {
+            border: 1px solid #d7e7f5;
+            background: #f7fbff;
+            color: var(--ucsf-blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 5px 13px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .tag-pill:hover {
+            background: #e6f1fa;
+        }
+
+        .tag-pill.active {
+            background: var(--ucsf-blue);
+            color: #fff;
+            border-color: var(--ucsf-blue);
+        }
+
+        .tag-pill .pill-count {
+            opacity: 0.72;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+
+        /* Tag Group Sections */
+        .tag-group {
+            margin-bottom: 34px;
+        }
+
+        .tag-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .tag-group-title {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--heading);
+            margin: 0 0 12px 0;
+            padding-left: 10px;
+            border-left: 3px solid var(--ucsf-blue);
+        }
+
+        .tag-group-count {
+            font-size: 0.84rem;
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        /* Masonry Grid */
         .masonry-grid {
             display: flex;
             gap: 14px;
@@ -163,8 +272,8 @@
             position: fixed;
             inset: 0;
             z-index: 1000;
-            background: rgba(10, 18, 28, 0.9);
-            padding: 28px 64px;
+            background: rgba(10, 18, 28, 0.92);
+            padding: 28px 64px 52px;
             align-items: center;
             justify-content: center;
         }
@@ -178,7 +287,7 @@
             align-items: stretch;
             justify-content: center;
             max-width: min(1140px, 100%);
-            max-height: 88vh;
+            max-height: 84vh;
             background: #111822;
             border-radius: 14px;
             overflow: hidden;
@@ -196,7 +305,7 @@
 
         .lightbox-media img {
             max-width: 100%;
-            max-height: 88vh;
+            max-height: 84vh;
             width: auto;
             height: auto;
             display: block;
@@ -219,17 +328,41 @@
             display: none;
         }
 
-        .lightbox-note-label {
+        .lightbox-meta-date {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .lightbox-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .lightbox-tag {
             font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ucsf-blue);
+            background: #eef5fb;
+            border: 1px solid #d7e7f5;
+            border-radius: 999px;
+            padding: 2px 10px;
+        }
+
+        .lightbox-note-label {
+            font-size: 0.76rem;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--ucsf-blue);
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .lightbox-note-text {
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             line-height: 1.75;
             color: #333;
             white-space: pre-wrap;
@@ -284,14 +417,28 @@
             right: 14px;
         }
 
-        .lightbox-counter {
+        .lightbox-bottom-bar {
             position: fixed;
             bottom: 14px;
             left: 50%;
             transform: translateX(-50%);
-            color: rgba(255, 255, 255, 0.78);
-            font-size: 0.88rem;
-            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-width: 90vw;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.86rem;
+        }
+
+        .lightbox-bottom-tag {
+            font-size: 0.76rem;
+            color: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            padding: 2px 10px;
         }
 
         .footer {
@@ -330,16 +477,16 @@
 
         @media (max-width: 900px) {
             .lightbox {
-                padding: 56px 16px 44px;
+                padding: 56px 16px 52px;
             }
 
             .lightbox-inner {
                 flex-direction: column;
-                max-height: 86vh;
+                max-height: 82vh;
             }
 
             .lightbox-media img {
-                max-height: 60vh;
+                max-height: 56vh;
             }
 
             .lightbox-note-panel {
@@ -374,18 +521,31 @@
     <div class="main-content">
         <a href="index.html" class="back-link">← Back to Home</a>
 
-        <!-- <div class="hero">
+        <div class="hero">
             <h1>Beyond Research</h1>
             <p class="subtitle">
                 A personal corner outside of data science and academic work—starting with a casual collection
                 of photographs captured along the way. Click any photo to view it in full.
             </p>
-        </div> -->
+        </div>
 
         <div class="section-header">
-            <h2><i class="fas fa-camera" style="color: var(--ucsf-blue); margin-right: 8px; font-size: 1.2rem;"></i>Photography</h2>
-            <span id="photoCount" class="photo-count"></span>
+            <div class="section-title-wrap">
+                <h2><i class="fas fa-camera" style="color: var(--ucsf-blue); margin-right: 8px; font-size: 1.2rem;"></i>Photography</h2>
+                <span id="photoCount" class="photo-count"></span>
+            </div>
+
+            <div class="view-controls" role="tablist" aria-label="Sort photography gallery">
+                <button type="button" id="btnViewTime" class="view-btn active" onclick="setViewMode('time')" role="tab" aria-selected="true">
+                    <i class="far fa-clock"></i> Latest
+                </button>
+                <button type="button" id="btnViewTag" class="view-btn" onclick="setViewMode('tag')" role="tab" aria-selected="false">
+                    <i class="fas fa-tags"></i> By Tag (A–Z)
+                </button>
+            </div>
         </div>
+
+        <div id="tagBar" class="tag-bar hidden"></div>
 
         <div id="galleryContainer">
             <div class="status-box">Loading photos...</div>
@@ -402,13 +562,15 @@
                 <img id="lightboxImg" src="" alt="Selected photograph">
             </div>
             <div id="lightboxNotePanel" class="lightbox-note-panel hidden">
+                <div id="lightboxDate" class="lightbox-meta-date"></div>
+                <div id="lightboxTags" class="lightbox-tags"></div>
                 <div class="lightbox-note-label">Notes</div>
                 <p id="lightboxNoteText" class="lightbox-note-text"></p>
             </div>
         </div>
 
         <button type="button" class="lightbox-nav lightbox-next" onclick="stepLightbox(1)" aria-label="Next photo">›</button>
-        <div id="lightboxCounter" class="lightbox-counter"></div>
+        <div id="lightboxBottomBar" class="lightbox-bottom-bar"></div>
     </div>
 
     <footer class="footer">
@@ -429,8 +591,13 @@
         const GITHUB_REPO = "portfolio";
         const PHOTOS_DIR = "photos";
         const IMAGE_EXT_RE = /\.(jpe?g|png|webp|avif|gif)$/i;
+        const UNTAGGED_KEY = "__UNTAGGED__";
+        const UNTAGGED_LABEL = "Other";
 
-        let photoItems = [];
+        let allPhotos = [];
+        let viewMode = "time";        // "time" | "tag"
+        let selectedTag = "ALL";      // "ALL" | tagName | UNTAGGED_KEY
+        let activeLightboxList = [];
         let currentIndex = 0;
         let lastColCount = 0;
 
@@ -445,21 +612,116 @@
             return filename.replace(/\.[^.]+$/, "");
         }
 
+        function formatDate(dateStr) {
+            if (!dateStr) return "";
+            const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!m) return dateStr;
+            const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+            return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+        }
+
+        function sortNewestFirst(list) {
+            return [...list].sort((a, b) => {
+                if ((b.createdAt || 0) !== (a.createdAt || 0)) {
+                    return (b.createdAt || 0) - (a.createdAt || 0);
+                }
+                return b.file.localeCompare(a.file);
+            });
+        }
+
+        function parseCSVText(text) {
+            const rows = [];
+            let row = [];
+            let field = "";
+            let inQuotes = false;
+            const clean = text.replace(/^﻿/, "");
+            for (let i = 0; i < clean.length; i++) {
+                const c = clean[i];
+                if (inQuotes) {
+                    if (c === '"' && clean[i + 1] === '"') {
+                        field += '"';
+                        i++;
+                    } else if (c === '"') {
+                        inQuotes = false;
+                    } else {
+                        field += c;
+                    }
+                } else {
+                    if (c === '"') {
+                        inQuotes = true;
+                    } else if (c === ",") {
+                        row.push(field);
+                        field = "";
+                    } else if (c === "
+" || c === "
+") {
+                        if (c === "
+" && clean[i + 1] === "
+") i++;
+                        row.push(field);
+                        if (row.some(cell => cell.trim() !== "")) rows.push(row);
+                        row = [];
+                        field = "";
+                    } else {
+                        field += c;
+                    }
+                }
+            }
+            row.push(field);
+            if (row.some(cell => cell.trim() !== "")) rows.push(row);
+            if (rows.length < 2) return { byName: new Map(), byStem: new Map() };
+
+            const headers = rows[0].map(h => h.trim().toLowerCase());
+            const byName = new Map();
+            const byStem = new Map();
+
+            for (let r = 1; r < rows.length; r++) {
+                const obj = {};
+                headers.forEach((h, idx) => { obj[h] = (rows[r][idx] || "").trim(); });
+                const rawFile = obj.file || obj.filename || obj.name || "";
+                if (!rawFile) continue;
+                const fname = rawFile.replace(/\/g, "/").split("/").pop();
+                const rawTags = obj.tags || obj.tag || "";
+                const tags = [];
+                const seen = new Set();
+                rawTags.split(/[;|,，；/]+/).forEach(t => {
+                    const tc = t.trim();
+                    if (tc && !seen.has(tc.toLowerCase())) {
+                        seen.add(tc.toLowerCase());
+                        tags.push(tc);
+                    }
+                });
+                const dateRaw = obj.date || obj.created || "";
+                const parsedTs = dateRaw ? Math.floor(Date.parse(dateRaw) / 1000) || 0 : 0;
+                const entry = {
+                    tags,
+                    date: dateRaw || null,
+                    createdAt: parsedTs,
+                    note: (obj.note || obj.notes || obj.caption || "").trim() || null
+                };
+                byName.set(fname.toLowerCase(), entry);
+                byStem.set(stripExt(fname).toLowerCase(), entry);
+            }
+            return { byName, byStem };
+        }
+
         async function loadFromManifest() {
             const res = await fetch(`${PHOTOS_DIR}/photos.json?t=${Date.now()}`, { cache: "no-store" });
             if (!res.ok) throw new Error("No manifest");
             const data = await res.json();
             if (!Array.isArray(data)) throw new Error("Invalid manifest");
-            return data.map(item => ({
+            return sortNewestFirst(data.map(item => ({
                 file: item.file,
                 src: `${PHOTOS_DIR}/${encodeURIComponent(item.file)}`,
-                note: typeof item.note === "string" ? item.note.trim() : null,
-                noteFile: item.noteFile || null
-            }));
+                createdAt: Number(item.createdAt) || 0,
+                date: item.date || null,
+                tags: Array.isArray(item.tags) ? item.tags.filter(Boolean) : [],
+                note: typeof item.note === "string" && item.note.trim() ? item.note.trim() : null
+            })));
         }
 
         async function loadFromGitHubAPI() {
-            const cacheKey = `gh_photos_${GITHUB_OWNER}_${GITHUB_REPO}`;
+            const cacheKey = `gh_photos_v2_${GITHUB_OWNER}_${GITHUB_REPO}`;
             let files = null;
 
             try {
@@ -479,40 +741,70 @@
 
             if (!Array.isArray(files)) return [];
 
-            const txtMap = new Map();
-            files.forEach(f => {
-                if (f.type === "file" && /\.txt$/i.test(f.name)) {
-                    txtMap.set(stripExt(f.name).toLowerCase(), f.name);
+            let metaLookup = { byName: new Map(), byStem: new Map() };
+            try {
+                const csvRes = await fetch(`${PHOTOS_DIR}/notes.csv?t=${Date.now()}`, { cache: "no-store" });
+                if (csvRes.ok) {
+                    metaLookup = parseCSVText(await csvRes.text());
                 }
-            });
+            } catch (e) {}
 
-            return files
+            const items = files
                 .filter(f => f.type === "file" && IMAGE_EXT_RE.test(f.name))
-                .sort((a, b) => b.name.localeCompare(a.name))
-                .map(f => ({
-                    file: f.name,
-                    src: `${PHOTOS_DIR}/${encodeURIComponent(f.name)}`,
-                    note: undefined,
-                    noteFile: txtMap.get(stripExt(f.name).toLowerCase()) || null
-                }));
+                .map(f => {
+                    const meta = metaLookup.byName.get(f.name.toLowerCase()) ||
+                                 metaLookup.byStem.get(stripExt(f.name).toLowerCase()) || {};
+                    return {
+                        file: f.name,
+                        src: `${PHOTOS_DIR}/${encodeURIComponent(f.name)}`,
+                        createdAt: meta.createdAt || 0,
+                        date: meta.date || null,
+                        tags: meta.tags || [],
+                        note: meta.note || null
+                    };
+                });
+
+            return sortNewestFirst(items);
         }
 
-        function renderMasonry(force) {
-            const container = document.getElementById("galleryContainer");
-            const countEl = document.getElementById("photoCount");
+        function buildTagGroups() {
+            const tagMap = new Map(); // lower -> { label, items }
+            const untagged = [];
 
-            if (!photoItems.length) {
-                countEl.textContent = "";
-                container.innerHTML = '<div class="status-box">Photos coming soon.</div>';
-                return;
+            allPhotos.forEach(item => {
+                if (!item.tags || !item.tags.length) {
+                    untagged.push(item);
+                    return;
+                }
+                item.tags.forEach(t => {
+                    const key = t.toLowerCase();
+                    if (!tagMap.has(key)) {
+                        tagMap.set(key, { key, label: t, items: [] });
+                    }
+                    tagMap.get(key).items.push(item);
+                });
+            });
+
+            // Sort tags alphabetically (A-Z)
+            const groups = Array.from(tagMap.values()).sort((a, b) =>
+                a.label.localeCompare(b.label, undefined, { sensitivity: "base", numeric: true })
+            );
+
+            groups.forEach(g => { g.items = sortNewestFirst(g.items); });
+
+            // Pin untagged photos at the very end so they never break A-Z ordering
+            if (untagged.length) {
+                groups.push({
+                    key: UNTAGGED_KEY,
+                    label: UNTAGGED_LABEL,
+                    items: sortNewestFirst(untagged)
+                });
             }
 
-            const colCount = getColumnCount();
-            if (!force && colCount === lastColCount) return;
-            lastColCount = colCount;
+            return groups;
+        }
 
-            countEl.textContent = `${photoItems.length} ${photoItems.length === 1 ? "photo" : "photos"}`;
-
+        function createMasonryElement(items, colCount) {
             const grid = document.createElement("div");
             grid.className = "masonry-grid";
 
@@ -524,12 +816,12 @@
                 grid.appendChild(col);
             }
 
-            photoItems.forEach((item, idx) => {
+            items.forEach((item, idx) => {
                 const card = document.createElement("div");
                 card.className = "photo-item";
                 card.setAttribute("role", "button");
                 card.setAttribute("tabindex", "0");
-                card.setAttribute("aria-label", `Open photo ${idx + 1}`);
+                card.setAttribute("aria-label", `Open photo ${stripExt(item.file)}`);
 
                 const img = document.createElement("img");
                 img.src = item.src;
@@ -538,65 +830,183 @@
                 img.decoding = "async";
 
                 card.appendChild(img);
-                card.addEventListener("click", () => openLightbox(idx));
+                card.addEventListener("click", () => openLightbox(items, idx));
                 card.addEventListener("keydown", (e) => {
                     if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        openLightbox(idx);
+                        openLightbox(items, idx);
                     }
                 });
 
                 cols[idx % colCount].appendChild(card);
             });
 
+            return grid;
+        }
+
+        function renderTagBar(groups) {
+            const bar = document.getElementById("tagBar");
+            if (viewMode !== "tag" || !groups.length) {
+                bar.classList.add("hidden");
+                bar.innerHTML = "";
+                return;
+            }
+
+            bar.classList.remove("hidden");
+            bar.innerHTML = "";
+
+            const allBtn = document.createElement("button");
+            allBtn.type = "button";
+            allBtn.className = `tag-pill${selectedTag === "ALL" ? " active" : ""}`;
+            allBtn.textContent = "All Tags (A–Z)";
+            allBtn.addEventListener("click", () => {
+                selectedTag = "ALL";
+                renderGallery(true);
+            });
+            bar.appendChild(allBtn);
+
+            groups.forEach(g => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `tag-pill${selectedTag === g.key ? " active" : ""}`;
+                btn.innerHTML = `${escapeHtml(g.label)}<span class="pill-count">${g.items.length}</span>`;
+                btn.addEventListener("click", () => {
+                    selectedTag = g.key;
+                    renderGallery(true);
+                });
+                bar.appendChild(btn);
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            if (mode === "time") selectedTag = "ALL";
+
+            const btnTime = document.getElementById("btnViewTime");
+            const btnTag = document.getElementById("btnViewTag");
+            btnTime.classList.toggle("active", mode === "time");
+            btnTime.setAttribute("aria-selected", String(mode === "time"));
+            btnTag.classList.toggle("active", mode === "tag");
+            btnTag.setAttribute("aria-selected", String(mode === "tag"));
+
+            renderGallery(true);
+        }
+
+        function renderGallery(force) {
+            const container = document.getElementById("galleryContainer");
+            const countEl = document.getElementById("photoCount");
+
+            if (!allPhotos.length) {
+                countEl.textContent = "";
+                document.getElementById("tagBar").classList.add("hidden");
+                container.innerHTML = '<div class="status-box">Photos coming soon.</div>';
+                return;
+            }
+
+            const colCount = getColumnCount();
+            if (!force && colCount === lastColCount) return;
+            lastColCount = colCount;
+
+            countEl.textContent = `${allPhotos.length} ${allPhotos.length === 1 ? "photo" : "photos"}`;
             container.innerHTML = "";
-            container.appendChild(grid);
+
+            if (viewMode === "time") {
+                document.getElementById("tagBar").classList.add("hidden");
+                container.appendChild(createMasonryElement(allPhotos, colCount));
+                return;
+            }
+
+            const groups = buildTagGroups();
+            renderTagBar(groups);
+
+            const visibleGroups = selectedTag === "ALL"
+                ? groups
+                : groups.filter(g => g.key === selectedTag);
+
+            if (!visibleGroups.length) {
+                container.innerHTML = '<div class="status-box">No photos under this tag yet.</div>';
+                return;
+            }
+
+            visibleGroups.forEach(group => {
+                const section = document.createElement("section");
+                section.className = "tag-group";
+
+                const heading = document.createElement("h3");
+                heading.className = "tag-group-title";
+                heading.innerHTML = `${escapeHtml(group.label)} <span class="tag-group-count">(${group.items.length})</span>`;
+
+                section.appendChild(heading);
+                section.appendChild(createMasonryElement(group.items, colCount));
+                container.appendChild(section);
+            });
         }
 
-        async function resolveNote(item) {
-            if (item.note !== undefined) return item.note;
-            if (!item.noteFile) {
-                item.note = null;
-                return null;
-            }
-            try {
-                const res = await fetch(`${PHOTOS_DIR}/${encodeURIComponent(item.noteFile)}`);
-                if (!res.ok) {
-                    item.note = null;
-                    return null;
-                }
-                const text = (await res.text()).trim();
-                item.note = text || null;
-                return item.note;
-            } catch (e) {
-                item.note = null;
-                return null;
-            }
-        }
-
-        async function showLightboxItem(index) {
+        function showLightboxItem(index) {
             currentIndex = index;
-            const item = photoItems[currentIndex];
+            const item = activeLightboxList[currentIndex];
             const imgEl = document.getElementById("lightboxImg");
             const notePanel = document.getElementById("lightboxNotePanel");
+            const dateEl = document.getElementById("lightboxDate");
+            const tagsEl = document.getElementById("lightboxTags");
             const noteText = document.getElementById("lightboxNoteText");
-            const counter = document.getElementById("lightboxCounter");
+            const bottomBar = document.getElementById("lightboxBottomBar");
 
             imgEl.src = item.src;
             imgEl.alt = stripExt(item.file);
-            counter.textContent = `${currentIndex + 1} / ${photoItems.length}`;
 
-            notePanel.classList.add("hidden");
-            noteText.textContent = "";
+            const prettyDate = formatDate(item.date);
+            const hasNote = Boolean(item.note);
+            const hasTags = Boolean(item.tags && item.tags.length);
 
-            const note = await resolveNote(item);
-            if (currentIndex === index && note) {
-                noteText.textContent = note;
+            // Graceful layout for incomplete metadata:
+            // - With note: show clean right-hand read-only note panel (plus date & tags inside)
+            // - Without note: hide white side panel so there's no awkward empty box; show subtle date/tags in bottom bar
+            if (hasNote) {
                 notePanel.classList.remove("hidden");
+                dateEl.textContent = prettyDate;
+                dateEl.style.display = prettyDate ? "block" : "none";
+
+                tagsEl.innerHTML = "";
+                if (hasTags) {
+                    tagsEl.style.display = "flex";
+                    item.tags.forEach(t => {
+                        const span = document.createElement("span");
+                        span.className = "lightbox-tag";
+                        span.textContent = t;
+                        tagsEl.appendChild(span);
+                    });
+                } else {
+                    tagsEl.style.display = "none";
+                }
+
+                noteText.textContent = item.note;
+                bottomBar.innerHTML = `<span>${currentIndex + 1} / ${activeLightboxList.length}</span>`;
+            } else {
+                notePanel.classList.add("hidden");
+                const parts = [`<span>${currentIndex + 1} / ${activeLightboxList.length}</span>`];
+                if (prettyDate) {
+                    parts.push(`<span>·</span><span>${escapeHtml(prettyDate)}</span>`);
+                }
+                if (hasTags) {
+                    item.tags.forEach(t => {
+                        parts.push(`<span class="lightbox-bottom-tag">${escapeHtml(t)}</span>`);
+                    });
+                }
+                bottomBar.innerHTML = parts.join("");
             }
         }
 
-        function openLightbox(index) {
+        function openLightbox(list, index) {
+            activeLightboxList = list;
             const lb = document.getElementById("lightbox");
             lb.classList.add("open");
             document.body.style.overflow = "hidden";
@@ -610,8 +1020,8 @@
         }
 
         function stepLightbox(delta) {
-            if (!photoItems.length) return;
-            const next = (currentIndex + delta + photoItems.length) % photoItems.length;
+            if (!activeLightboxList.length) return;
+            const next = (currentIndex + delta + activeLightboxList.length) % activeLightboxList.length;
             showLightboxItem(next);
         }
 
@@ -625,16 +1035,16 @@
             if (e.key === "ArrowRight") stepLightbox(1);
         });
 
-        window.addEventListener("resize", () => renderMasonry(false));
+        window.addEventListener("resize", () => renderGallery(false));
 
         (async function initGallery() {
             try {
                 try {
-                    photoItems = await loadFromManifest();
+                    allPhotos = await loadFromManifest();
                 } catch (manifestErr) {
-                    photoItems = await loadFromGitHubAPI();
+                    allPhotos = await loadFromGitHubAPI();
                 }
-                renderMasonry(true);
+                renderGallery(true);
             } catch (err) {
                 document.getElementById("galleryContainer").innerHTML =
                     '<div class="status-box">Unable to load photos right now. Please make sure the <code>photos/</code> folder exists in the repository.</div>';
