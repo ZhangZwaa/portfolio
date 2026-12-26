@@ -288,6 +288,73 @@
             color: #555;
         }
 
+        .beyond-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .beyond-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: #fafafa;
+            border: 1px solid #e6e6e6;
+            border-radius: 10px;
+            padding: 16px 20px;
+            color: #333;
+            text-decoration: none !important;
+            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+        }
+
+        .beyond-card:hover {
+            border-color: #b8d3e8;
+            background: #f7fbff;
+            transform: translateY(-2px);
+        }
+
+        .beyond-card-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .beyond-icon {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
+            border-radius: 10px;
+            background: #eef5fb;
+            color: #005587;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            margin-top: 2px;
+        }
+
+        .beyond-title {
+            font-size: 1.03rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 3px;
+        }
+
+        .beyond-desc {
+            font-size: 0.92rem;
+            color: #555;
+            margin: 0;
+        }
+
+        .beyond-arrow {
+            color: #005587;
+            font-weight: 700;
+            white-space: nowrap;
+            font-size: 0.92rem;
+        }
+
         .footer {
             background-color: #05203a;
             color: white;
@@ -341,6 +408,11 @@
 
             .interest-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .beyond-card {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
     </style>
@@ -485,7 +557,7 @@
         </li>
     </ul>
 
-   <h2>Education</h2>
+    <h2>Education</h2>
 
     <div class="edu-item">
         <div class="entry-header">
@@ -548,8 +620,28 @@
         <li><strong>Programming:</strong> Python (PyTorch, scikit-learn, Pandas, NumPy), R (tidyverse, gtsummary, glmnet, car, survival, lme4), SQL, SAS, C/C++</li>
         <li><strong>Methods:</strong> Statistical Modeling, Machine Learning, Deep Learning, Time-Series Analysis, Medical Imaging</li>
         <li><strong>Tools:</strong> Git, Linux, High-Performance Computing, GPU Computing, MATLAB, LaTeX, BLAST</li>
-    </ul></div>
-    
+    </ul>
+
+    <h2>Beyond Research</h2>
+    <div class="beyond-grid">
+        <a href="beyond.html" class="beyond-card">
+            <div class="beyond-card-main">
+                <div class="beyond-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <div>
+                    <div class="beyond-title">Photography</div>
+                    <p class="beyond-desc">
+                        An occasional collection of photographs and notes from places I have explored.
+                    </p>
+                </div>
+            </div>
+            <span class="beyond-arrow">View Gallery →</span>
+        </a>
+    </div>
+
+</div>
+
 <footer class="footer">
     <div class="footer-content">
         <h3>Zhengwei Zhang</h3>
@@ -561,6 +653,8 @@
             <a href="https://github.com/ZhangZwaa" target="_blank">GitHub</a>
             |
             <a href="https://www.linkedin.com/in/zhengwei-zhang-8b51b8331/" target="_blank">LinkedIn</a>
+            |
+            <a href="beyond.html">Beyond Research</a>
         </p>
     </div>
 </footer>
