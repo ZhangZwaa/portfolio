@@ -246,14 +246,14 @@
             border-radius: 14px;
         }
 
-        /* Lightbox Modal */
+        /* Lightbox Modal (Photo on top, read-only Note below) */
         .lightbox {
             display: none;
             position: fixed;
             inset: 0;
             z-index: 1000;
             background: rgba(10, 18, 28, 0.92);
-            padding: 28px 64px 52px;
+            padding: 28px 68px 52px;
             align-items: center;
             justify-content: center;
         }
@@ -264,10 +264,10 @@
 
         .lightbox-inner {
             display: flex;
+            flex-direction: column;
             align-items: stretch;
-            justify-content: center;
-            max-width: min(1140px, 100%);
-            max-height: 84vh;
+            max-width: min(1040px, 100%);
+            max-height: 86vh;
             background: #111822;
             border-radius: 14px;
             overflow: hidden;
@@ -280,6 +280,7 @@
             justify-content: center;
             background: #0b1017;
             min-width: 0;
+            min-height: 0;
             flex: 1 1 auto;
         }
 
@@ -292,59 +293,64 @@
             object-fit: contain;
         }
 
+        .lightbox-inner.has-note .lightbox-media img {
+            max-height: 66vh;
+        }
+
         .lightbox-note-panel {
-            width: 320px;
-            flex: 0 0 320px;
+            width: 100%;
+            flex: 0 0 auto;
+            max-height: 22vh;
             background: #ffffff;
             color: var(--text);
-            padding: 24px 22px;
+            padding: 15px 22px 17px;
             overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            border-left: 1px solid #e6e6e6;
+            border-top: 1px solid #e6e6e6;
         }
 
         .lightbox-note-panel.hidden {
             display: none;
         }
 
+        .lightbox-meta-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            margin-bottom: 8px;
+        }
+
+        .lightbox-meta-row.hidden {
+            display: none;
+        }
+
         .lightbox-meta-date {
             font-size: 0.82rem;
             color: var(--muted);
-            margin-bottom: 10px;
             font-weight: 600;
         }
 
         .lightbox-tags {
-            display: flex;
+            display: inline-flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-bottom: 14px;
         }
 
         .lightbox-tag {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             color: var(--ucsf-blue);
             background: #eef5fb;
             border: 1px solid #d7e7f5;
             border-radius: 999px;
-            padding: 2px 10px;
-        }
-
-        .lightbox-note-label {
-            font-size: 0.76rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--ucsf-blue);
-            font-weight: 700;
-            margin-bottom: 8px;
+            padding: 1px 10px;
+            line-height: 1.5;
         }
 
         .lightbox-note-text {
             font-size: 0.95rem;
-            line-height: 1.75;
-            color: #333;
+            line-height: 1.68;
+            color: #2c2c2c;
             white-space: pre-wrap;
             word-break: break-word;
             margin: 0;
@@ -464,21 +470,20 @@
             }
 
             .lightbox-inner {
-                flex-direction: column;
                 max-height: 82vh;
             }
 
             .lightbox-media img {
-                max-height: 56vh;
+                max-height: 78vh;
+            }
+
+            .lightbox-inner.has-note .lightbox-media img {
+                max-height: 58vh;
             }
 
             .lightbox-note-panel {
-                width: 100%;
-                flex: 0 1 auto;
-                max-height: 26vh;
-                border-left: none;
-                border-top: 1px solid #e6e6e6;
-                padding: 16px 18px;
+                max-height: 24vh;
+                padding: 13px 16px 15px;
             }
 
             .lightbox-nav {
@@ -528,14 +533,15 @@
         <button type="button" class="lightbox-close" onclick="event.stopPropagation(); closeLightbox();" aria-label="Close">×</button>
         <button type="button" class="lightbox-nav lightbox-prev" onclick="event.stopPropagation(); stepLightbox(-1);" aria-label="Previous photo">‹</button>
 
-        <div class="lightbox-inner" onclick="event.stopPropagation()">
+        <div id="lightboxInner" class="lightbox-inner" onclick="event.stopPropagation()">
             <div class="lightbox-media">
                 <img id="lightboxImg" src="" alt="Selected photograph">
             </div>
             <div id="lightboxNotePanel" class="lightbox-note-panel hidden">
-                <div id="lightboxDate" class="lightbox-meta-date"></div>
-                <div id="lightboxTags" class="lightbox-tags"></div>
-                <div class="lightbox-note-label">Notes</div>
+                <div id="lightboxMetaRow" class="lightbox-meta-row hidden">
+                    <span id="lightboxDate" class="lightbox-meta-date"></span>
+                    <div id="lightboxTags" class="lightbox-tags"></div>
+                </div>
                 <p id="lightboxNoteText" class="lightbox-note-text"></p>
             </div>
         </div>
@@ -806,6 +812,47 @@
             return groups;
         }
 
+        function rebalanceMasonry(cols, entries) {
+            const colCount = cols.length;
+            if (colCount <= 1) return;
+
+            const heights = new Array(colCount).fill(0);
+            const desired = Array.from({ length: colCount }, () => []);
+            const gapWeight = 0.045;
+
+            entries.forEach(entry => {
+                let minCol = 0;
+                for (let c = 1; c < colCount; c++) {
+                    if (heights[c] < heights[minCol] - 1e-6) {
+                        minCol = c;
+                    }
+                }
+                desired[minCol].push(entry.card);
+
+                const ratio = (entry.img.naturalWidth > 0 && entry.img.naturalHeight > 0)
+                    ? (entry.img.naturalHeight / entry.img.naturalWidth)
+                    : 0.75;
+                heights[minCol] += ratio + gapWeight;
+            });
+
+            for (let c = 0; c < colCount; c++) {
+                const col = cols[c];
+                const target = desired[c];
+                let same = col.children.length === target.length;
+                if (same) {
+                    for (let i = 0; i < target.length; i++) {
+                        if (col.children[i] !== target[i]) {
+                            same = false;
+                            break;
+                        }
+                    }
+                }
+                if (!same) {
+                    target.forEach(card => col.appendChild(card));
+                }
+            }
+        }
+
         function createMasonryElement(items, colCount, lightboxList) {
             const grid = document.createElement("div");
             grid.className = "masonry-grid";
@@ -819,6 +866,16 @@
             }
 
             const navList = lightboxList || items;
+            const entries = [];
+            let rafId = null;
+
+            function scheduleRebalance() {
+                if (colCount <= 1 || rafId !== null) return;
+                rafId = requestAnimationFrame(() => {
+                    rafId = null;
+                    rebalanceMasonry(cols, entries);
+                });
+            }
 
             items.forEach((item, idx) => {
                 const card = document.createElement("div");
@@ -833,6 +890,9 @@
                 img.loading = "lazy";
                 img.decoding = "async";
 
+                img.addEventListener("load", scheduleRebalance);
+                img.addEventListener("error", scheduleRebalance);
+
                 const navIdx = lightboxList ? navList.indexOf(item) : idx;
 
                 card.appendChild(img);
@@ -844,9 +904,11 @@
                     }
                 });
 
+                entries.push({ card, img });
                 cols[idx % colCount].appendChild(card);
             });
 
+            rebalanceMasonry(cols, entries);
             return grid;
         }
 
@@ -965,8 +1027,10 @@
         function showLightboxItem(index) {
             currentIndex = index;
             const item = activeLightboxList[currentIndex];
+            const innerEl = document.getElementById("lightboxInner");
             const imgEl = document.getElementById("lightboxImg");
             const notePanel = document.getElementById("lightboxNotePanel");
+            const metaRow = document.getElementById("lightboxMetaRow");
             const dateEl = document.getElementById("lightboxDate");
             const tagsEl = document.getElementById("lightboxTags");
             const noteText = document.getElementById("lightboxNoteText");
@@ -979,14 +1043,19 @@
             const hasNote = Boolean(item.note);
             const hasTags = Boolean(item.tags && item.tags.length);
 
+            innerEl.classList.toggle("has-note", hasNote);
+
             if (hasNote) {
                 notePanel.classList.remove("hidden");
+                const hasMeta = Boolean(prettyDate || hasTags);
+                metaRow.classList.toggle("hidden", !hasMeta);
+
                 dateEl.textContent = prettyDate;
-                dateEl.style.display = prettyDate ? "block" : "none";
+                dateEl.style.display = prettyDate ? "inline" : "none";
 
                 tagsEl.innerHTML = "";
                 if (hasTags) {
-                    tagsEl.style.display = "flex";
+                    tagsEl.style.display = "inline-flex";
                     item.tags.forEach(t => {
                         const span = document.createElement("span");
                         span.className = "lightbox-tag";
