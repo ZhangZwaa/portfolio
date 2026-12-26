@@ -62,28 +62,8 @@
 
         .back-link {
             display: inline-block;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             font-weight: 600;
-        }
-
-        .hero {
-            background: linear-gradient(135deg, #f7fbff 0%, #eef5fb 100%);
-            border: 1px solid var(--panel-border);
-            border-radius: 16px;
-            padding: 26px 28px;
-            margin-bottom: 30px;
-        }
-
-        .hero h1 {
-            color: var(--ucsf-blue);
-            margin-bottom: 8px;
-            font-size: 2.1rem;
-        }
-
-        .subtitle {
-            font-size: 1.02rem;
-            color: #444;
-            margin-bottom: 0;
         }
 
         .section-header {
@@ -93,7 +73,7 @@
             flex-wrap: wrap;
             border-bottom: 2px solid #eee;
             padding-bottom: 10px;
-            margin: 30px 0 18px;
+            margin: 8px 0 18px;
             gap: 12px;
         }
 
@@ -506,10 +486,6 @@
         }
 
         @media (max-width: 560px) {
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-
             .main-content {
                 padding: 28px 0 44px;
             }
@@ -520,14 +496,6 @@
 <body>
     <div class="main-content">
         <a href="index.html" class="back-link">← Back to Home</a>
-
-        <!-- <div class="hero">
-            <h1>Beyond Research</h1>
-            <p class="subtitle">
-                A personal corner outside of data science and academic work—starting with a casual collection
-                of photographs captured along the way. Click any photo to view it in full.
-            </p>
-        </div> -->
 
         <div class="section-header">
             <div class="section-title-wrap">
@@ -634,7 +602,7 @@
             let row = [];
             let field = "";
             let inQuotes = false;
-            const clean = text.replace(/^﻿/, "");
+            const clean = text.replace(/^\uFEFF/, "");
             for (let i = 0; i < clean.length; i++) {
                 const c = clean[i];
                 if (inQuotes) {
@@ -652,12 +620,8 @@
                     } else if (c === ",") {
                         row.push(field);
                         field = "";
-                    } else if (c === "
-" || c === "
-") {
-                        if (c === "
-" && clean[i + 1] === "
-") i++;
+                    } else if (c === "\r" || c === "\n") {
+                        if (c === "\r" && clean[i + 1] === "\n") i++;
                         row.push(field);
                         if (row.some(cell => cell.trim() !== "")) rows.push(row);
                         row = [];
@@ -680,7 +644,7 @@
                 headers.forEach((h, idx) => { obj[h] = (rows[r][idx] || "").trim(); });
                 const rawFile = obj.file || obj.filename || obj.name || "";
                 if (!rawFile) continue;
-                const fname = rawFile.replace(/\/g, "/").split("/").pop();
+                const fname = rawFile.replace(/\\/g, "/").split("/").pop();
                 const rawTags = obj.tags || obj.tag || "";
                 const tags = [];
                 const seen = new Set();
@@ -768,7 +732,7 @@
         }
 
         function buildTagGroups() {
-            const tagMap = new Map(); // lower -> { label, items }
+            const tagMap = new Map();
             const untagged = [];
 
             allPhotos.forEach(item => {
@@ -785,14 +749,12 @@
                 });
             });
 
-            // Sort tags alphabetically (A-Z)
             const groups = Array.from(tagMap.values()).sort((a, b) =>
                 a.label.localeCompare(b.label, undefined, { sensitivity: "base", numeric: true })
             );
 
             groups.forEach(g => { g.items = sortNewestFirst(g.items); });
 
-            // Pin untagged photos at the very end so they never break A-Z ordering
             if (untagged.length) {
                 groups.push({
                     key: UNTAGGED_KEY,
@@ -967,9 +929,6 @@
             const hasNote = Boolean(item.note);
             const hasTags = Boolean(item.tags && item.tags.length);
 
-            // Graceful layout for incomplete metadata:
-            // - With note: show clean right-hand read-only note panel (plus date & tags inside)
-            // - Without note: hide white side panel so there's no awkward empty box; show subtle date/tags in bottom bar
             if (hasNote) {
                 notePanel.classList.remove("hidden");
                 dateEl.textContent = prettyDate;
